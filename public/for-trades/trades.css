@@ -112,7 +112,7 @@ h1, h2, h3, h4, p, figure { margin: 0; }
 .iph-bar svg { width: 15.5cqw; height: auto; fill: currentColor; }
 .iph-bar::after { content: ''; position: absolute; left: 50%; top: 2.6cqw; width: 28cqw; height: 8.2cqw; transform: translateX(-50%); border-radius: 99px; background: #000; }
 
-.iph-hero { position: absolute; z-index: 3; right: 0; bottom: 0; width: var(--ph-w); rotate: 2.5deg; animation: rise .9s .3s var(--ease) both; }
+.iph-hero { position: absolute; z-index: 3; right: 0; bottom: 0; width: var(--ph-w); animation: rise .9s .3s var(--ease) both; }
 .hero-harvey { position: absolute; z-index: 4; width: var(--hv-w); left: -4cqw; bottom: -1cqw; filter: drop-shadow(0 26px 26px rgba(0, 0, 0, .4)); animation: bob 4.5s ease-in-out infinite; transform-origin: 50% 100%; }
 @keyframes bob { 50% { transform: translateY(-8px) rotate(-1deg); } }
 .bubble { position: absolute; z-index: 5; background: #fff; color: var(--navy); font-weight: 700; border-radius: 18px; padding: 12px 16px; box-shadow: 0 16px 30px -14px rgba(0, 0, 0, .5); }
@@ -152,7 +152,6 @@ h1, h2, h3, h4, p, figure { margin: 0; }
   .mods svg { width: 16px; height: 16px; }
   .hero-in { gap: 8px; }
   .hero-stage { margin-top: 18px; aspect-ratio: 100 / 150; --ph-w: 47cqw; --hv-w: 44cqw; }
-  .iph-hero { rotate: 2deg; }
   .hero-harvey { left: -3cqw; }
   .bubble-hero { left: 2cqw; font-size: 15px; }
   .hero-facts b { font-size: 24px; }
@@ -194,8 +193,8 @@ h1, h2, h3, h4, p, figure { margin: 0; }
 
 .duo { position: relative; display: flex; justify-content: center; align-items: flex-end; padding: 40px 0 34px; }
 .duo .iph { width: min(200px, 44%); flex: none; }
-.iph-owner { z-index: 2; rotate: -4deg; margin-right: -9%; }
-.iph-eng { z-index: 1; rotate: 5deg; margin-bottom: 9%; }
+.iph-owner { z-index: 2; margin-right: -9%; }
+.iph-eng { z-index: 1; margin-bottom: 9%; }
 .duo figcaption { position: absolute; left: 50%; bottom: -34px; transform: translateX(-50%); padding: 6px 12px; border-radius: 99px; background: rgba(255, 255, 255, .1); border: 1px solid rgba(255, 255, 255, .16); font: 700 13px/1 var(--sans); color: #fff; white-space: nowrap; }
 .iph-eng figcaption { bottom: auto; top: -36px; }
 @media (min-width: 900px) {
