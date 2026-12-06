@@ -120,8 +120,6 @@ h1, h2, h3, h4, p, figure { margin: 0; }
 .bubble span { display: block; font-weight: 500; color: var(--ink-2); font-size: 14px; }
 .bubble-hero { left: 1cqw; bottom: calc(var(--hv-w) + 1cqw); font-size: 16px; white-space: nowrap; animation: pop .6s .8s var(--ease) both; }
 @keyframes pop { from { opacity: 0; transform: translateY(10px) scale(.9); } }
-.stage-note { position: absolute; top: 0; left: 0; display: inline-flex; align-items: center; gap: 8px; font: 600 12px/1 var(--mono); letter-spacing: .04em; text-transform: uppercase; color: rgba(255, 255, 255, .62); }
-.stage-note span { width: 7px; height: 7px; border-radius: 50%; background: var(--wa); box-shadow: 0 0 0 3px rgba(37, 211, 102, .2); }
 
 .channels { position: relative; margin-top: 44px; border-top: 1px solid rgba(255, 255, 255, .1); background: var(--navy-2); overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
 .channels-track { display: flex; gap: 44px; width: max-content; padding: 18px 22px; animation: marquee 26s linear infinite; }
