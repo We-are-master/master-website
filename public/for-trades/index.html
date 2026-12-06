@@ -15,7 +15,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,500..800&family=Geist:wght@400..700&family=Geist+Mono:wght@500;600&display=swap"/>
 <link rel="preload" as="image" href="/for-trades/cast/h-acena.webp" fetchpriority="high"/>
 <script>document.documentElement.classList.add('js')</script>
-<link rel="stylesheet" href="/for-trades/trades.css?v=100"/>
+<link rel="stylesheet" href="/for-trades/trades.css?v=101"/>
 <script>
 /* Cookies (PECR): nada que rastreia roda antes do sim. A escolha é a mesma do
    site principal (localStorage cookieConsent), então quem já respondeu lá não
@@ -95,47 +95,21 @@
     </div>
 
     <div class="hero-stage" id="watch">
-      <div class="stage-disc" aria-hidden="true"></div>
-      <div class="desk" aria-hidden="true">
-        <div class="desk-bar"><i></i><i></i><i></i><span>Dave's Plumbing</span></div>
-        <div class="desk-body">
-          <ul class="desk-nav">
-            <li class="on">Home</li><li>Inbox <b>3</b></li><li>Schedule</li><li>Jobs</li><li>Quotes</li><li>Invoices</li><li>Customers</li><li class="hv">Harvey</li>
-          </ul>
-          <div class="desk-main">
-            <p class="desk-hi">Morning, Dave</p>
-            <ul class="desk-kpi">
-              <li><small>Jobs today</small><b>6</b></li>
-              <li><small>Quotes out</small><b>£3,420</b></li>
-              <li><small>Paid this week</small><b>£2,840</b></li>
-            </ul>
-            <ul class="desk-rows">
-              <li><time>08:00</time><span>Boiler service<small>Emma Hall · SW9</small></span><em class="pill pill-go">Tom on the way</em></li>
-              <li><time>10:30</time><span>Radiator swap<small>Kim Ward · SE5</small></span><em class="pill pill-hv">Booked by Harvey</em></li>
-              <li><time>13:00</time><span>Bathroom refit<small>Mark Lee · SW2</small></span><em class="pill pill-ok">Invoice paid</em></li>
-            </ul>
-          </div>
+      <figure class="lap" aria-label="The Fixfy for Trades dashboard on a laptop">
+        <div class="lap-screen">
+          <img src="/for-trades/screens/web-home.webp" alt="The real Fixfy for Trades dashboard: today Harvey handled 9 chats, 3 calls, 2 quotes and 4 bookings, with today's jobs and what needs the owner" width="1600" height="1000" fetchpriority="high"/>
         </div>
-      </div>
+        <div class="lap-base" aria-hidden="true"></div>
+      </figure>
+      <figure class="iph iph-hero" style="--sb:#fff" aria-label="Harvey booking a customer on WhatsApp, in the phone app">
+        <div class="iph-screen">
+          <div class="iph-bar" aria-hidden="true"><b>9:41</b><svg viewBox="0 0 64 14"><rect x="0" y="9" width="3" height="4" rx="1"/><rect x="5" y="6" width="3" height="7" rx="1"/><rect x="10" y="3" width="3" height="10" rx="1"/><rect x="15" y="0" width="3" height="13" rx="1"/><path d="M31 4.2a9 9 0 0 1 12 0l-1.6 1.7a6.6 6.6 0 0 0-8.8 0zM33.6 7a5.2 5.2 0 0 1 6.8 0l-1.6 1.7a2.8 2.8 0 0 0-3.6 0zM37 13l-1.9-2a2.6 2.6 0 0 1 3.8 0z"/><rect x="47" y="1.5" width="14" height="10" rx="3" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".5"/><rect x="48.8" y="3.3" width="10.4" height="6.4" rx="1.6"/><rect x="62" y="5" width="1.6" height="3.4" rx=".8" opacity=".5"/></svg></div>
+          <img src="/for-trades/screens/app-chat.webp" alt="Harvey on WhatsApp: here's your quote for £95 incl. VAT, just reply YES and I'll book you in. Sarah says yes and is booked for Thursday at 9am." width="600" height="1305" fetchpriority="high"/>
+        </div>
+      </figure>
       <img class="hero-harvey" src="/for-trades/cast/h-acena.webp" alt="Harvey, the Fixfy for Trades mascot, waving" width="720" height="722" fetchpriority="high"/>
-      <p class="bubble bubble-hero" aria-hidden="true">Hi, I'm Harvey! <span>I've got this one.</span></p>
-
-      <div class="phone" role="img" aria-label="Example: a customer asks about a leaking tap at 21:47 and Harvey replies, quotes £95 and takes a £30 deposit">
-        <div class="phone-notch" aria-hidden="true"></div>
-        <div class="chat-head" aria-hidden="true">
-          <span class="chat-av">SM</span>
-          <div><b>Sarah Mitchell</b><small>WhatsApp · Dave's Plumbing</small></div>
-        </div>
-        <ol class="chat" aria-hidden="true">
-          <li class="m m-in" data-t="0">Hi, my kitchen tap is leaking under the sink. Can someone come this week?<i>21:47</i></li>
-          <li class="m m-typing" data-t="1100"><span></span><span></span><span></span></li>
-          <li class="m m-out" data-t="2300">Hi Sarah, sorry about that. Can you send a quick photo of the leak?<i>21:47 ✓✓</i></li>
-          <li class="m m-in m-photo" data-t="3800"><span class="ph" aria-hidden="true"></span><i>21:48</i></li>
-          <li class="m m-out m-quote" data-t="5200"><b>Leak repair · Thu 9am</b><span>£95 · £30 deposit to book</span><em>Pay deposit</em><i>21:48 ✓✓</i></li>
-          <li class="m m-in" data-t="6800">Paid 👍<i>21:49</i></li>
-          <li class="m m-sys" data-t="7800"><span>✓ Deposit £30 paid</span><span>✓ Booked Thu 9:00</span></li>
-        </ol>
-      </div>
+      <p class="bubble bubble-hero" aria-hidden="true">Hi, I'm Harvey! <span>I run the office.</span></p>
+      <p class="stage-note"><span aria-hidden="true"></span>Real app · demo business</p>
     </div>
   </div>
 
@@ -179,35 +153,39 @@
       <p class="sub reveal">On your laptop and in every van. Harvey works inside it.</p>
     </div>
 
-    <div class="system-art reveal" role="img" aria-label="Example: the team schedule for the week on a laptop, and an engineer's day on the phone app">
-      <div class="board" aria-hidden="true">
-        <div class="desk-bar"><i></i><i></i><i></i><span>Schedule · This week</span></div>
-        <div class="board-grid">
-          <span class="bh"></span><span class="bh">Mon</span><span class="bh">Tue</span><span class="bh">Wed</span><span class="bh">Thu</span><span class="bh">Fri</span>
-          <span class="who"><i class="av av-t">T</i>Tom<small>Engineer</small></span>
-          <span class="slot" style="--c:1;--w:1"><b class="job j-navy">Boiler service</b></span>
-          <span class="slot" style="--c:2;--w:2"><b class="job j-coral">Bathroom refit</b></span>
-          <span class="slot" style="--c:4;--w:1"><b class="job j-hv">Leak repair<em>Harvey</em></b></span>
-          <span class="slot" style="--c:5;--w:1"><b class="job j-sky">Tap + valve</b></span>
-          <span class="who"><i class="av av-a">A</i>Ali<small>Engineer</small></span>
-          <span class="slot" style="--c:1;--w:1"><b class="job j-sky">Radiator swap</b></span>
-          <span class="slot" style="--c:3;--w:1"><b class="job j-hv">Gas check<em>Harvey</em></b></span>
-          <span class="slot" style="--c:4;--w:2"><b class="job j-navy">Kitchen first fix</b></span>
-          <span class="who"><i class="av av-j">JK</i>J and K<small>Subcontractor</small></span>
-          <span class="slot" style="--c:2;--w:1"><b class="job j-sun">Consumer unit</b></span>
-          <span class="slot" style="--c:5;--w:1"><b class="job j-sun">EICR</b></span>
+    <div class="system-art reveal">
+      <div class="win">
+        <div class="win-tabs" role="tablist" aria-label="Screens from the app">
+          <button type="button" role="tab" id="tab-schedule" aria-controls="win-panel" aria-selected="true" data-i="0">Schedule</button>
+          <button type="button" role="tab" id="tab-inbox" aria-controls="win-panel" aria-selected="false" tabindex="-1" data-i="1">Inbox</button>
+          <button type="button" role="tab" id="tab-quotes" aria-controls="win-panel" aria-selected="false" tabindex="-1" data-i="2">Quotes</button>
+          <button type="button" role="tab" id="tab-jobs" aria-controls="win-panel" aria-selected="false" tabindex="-1" data-i="3">Jobs</button>
+        </div>
+        <div class="win-frame">
+          <div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>trades.getfixfy.com</span></div>
+          <div class="win-screen" id="win-panel" role="tabpanel" aria-labelledby="tab-schedule" tabindex="0">
+            <img class="on" src="/for-trades/screens/web-schedule.webp" alt="The team schedule for the week, every job by day and time" width="1600" height="1000" loading="lazy"/>
+            <img src="/for-trades/screens/web-inbox.webp" alt="The shared inbox: every WhatsApp chat, with Harvey replying and the job, quote and invoice beside it" width="1600" height="1000" loading="lazy" aria-hidden="true"/>
+            <img src="/for-trades/screens/web-quotes.webp" alt="Quotes on a board: draft, sent, accepted, with £4,910 waiting" width="1600" height="1000" loading="lazy" aria-hidden="true"/>
+            <img src="/for-trades/screens/web-jobs.webp" alt="Every job in one list with status, engineer and amount" width="1600" height="1000" loading="lazy" aria-hidden="true"/>
+          </div>
         </div>
       </div>
-
-      <div class="eng" aria-hidden="true">
-        <div class="phone-notch"></div>
-        <div class="eng-in">
-          <p class="eng-top"><b>My day</b><small>Tom · Engineer</small></p>
-          <div class="eng-job eng-now"><time>08:00</time><b>Boiler service</b><small>14 Acre Lane, SW9</small><span class="eng-go">I'm on my way</span></div>
-          <div class="eng-job"><time>10:30</time><b>Bathroom refit</b><small>Day 2 · 22 Brixton Hill, SW2</small></div>
-          <div class="eng-job"><time>15:00</time><b>Tap + valve</b><small>8 Cold Harbour, SE5</small></div>
-          <p class="eng-note">No prices on the engineer app</p>
-        </div>
+      <div class="duo">
+        <figure class="iph iph-owner" style="--sb:#f7f7fb">
+          <div class="iph-screen">
+            <div class="iph-bar" aria-hidden="true"><b>9:41</b><svg viewBox="0 0 64 14"><rect x="0" y="9" width="3" height="4" rx="1"/><rect x="5" y="6" width="3" height="7" rx="1"/><rect x="10" y="3" width="3" height="10" rx="1"/><rect x="15" y="0" width="3" height="13" rx="1"/><path d="M31 4.2a9 9 0 0 1 12 0l-1.6 1.7a6.6 6.6 0 0 0-8.8 0zM33.6 7a5.2 5.2 0 0 1 6.8 0l-1.6 1.7a2.8 2.8 0 0 0-3.6 0zM37 13l-1.9-2a2.6 2.6 0 0 1 3.8 0z"/><rect x="47" y="1.5" width="14" height="10" rx="3" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".5"/><rect x="48.8" y="3.3" width="10.4" height="6.4" rx="1.6"/><rect x="62" y="5" width="1.6" height="3.4" rx=".8" opacity=".5"/></svg></div>
+            <img src="/for-trades/screens/app-home.webp" alt="The owner's phone app: Talk to Harvey, jobs today, money to collect and what needs your yes" width="600" height="1305" loading="lazy"/>
+          </div>
+          <figcaption>Owner</figcaption>
+        </figure>
+        <figure class="iph iph-eng" style="--sb:#f7f7fb">
+          <div class="iph-screen">
+            <div class="iph-bar" aria-hidden="true"><b>9:41</b><svg viewBox="0 0 64 14"><rect x="0" y="9" width="3" height="4" rx="1"/><rect x="5" y="6" width="3" height="7" rx="1"/><rect x="10" y="3" width="3" height="10" rx="1"/><rect x="15" y="0" width="3" height="13" rx="1"/><path d="M31 4.2a9 9 0 0 1 12 0l-1.6 1.7a6.6 6.6 0 0 0-8.8 0zM33.6 7a5.2 5.2 0 0 1 6.8 0l-1.6 1.7a2.8 2.8 0 0 0-3.6 0zM37 13l-1.9-2a2.6 2.6 0 0 1 3.8 0z"/><rect x="47" y="1.5" width="14" height="10" rx="3" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".5"/><rect x="48.8" y="3.3" width="10.4" height="6.4" rx="1.6"/><rect x="62" y="5" width="1.6" height="3.4" rx=".8" opacity=".5"/></svg></div>
+            <img src="/for-trades/screens/app-engineer.webp" alt="The engineer's phone app: today's job with directions, call and continue job" width="600" height="1305" loading="lazy"/>
+          </div>
+          <figcaption>Engineer</figcaption>
+        </figure>
       </div>
     </div>
 
@@ -246,8 +224,8 @@
         </li>
         <li class="stop">
           <time>Mon 21:48</time>
-          <div class="mini-quote" aria-hidden="true"><b>Quote</b><span>Leak repair</span><strong>£95</strong><em>Deposit £30 paid</em></div>
-          <h3>Quoted and paid</h3>
+          <div class="mini-quote" aria-hidden="true"><b>Quote</b><span>Leak repair</span><strong>£95</strong><em>YES on WhatsApp</em></div>
+          <h3>Quoted in seconds</h3>
           <p>From your prices.</p>
         </li>
         <li class="stop">
@@ -413,7 +391,7 @@
   <a class="btn btn-coral" href="#book" tabindex="-1">Book a free demo <span class="arr" aria-hidden="true">→</span></a>
 </div>
 
-<script src="/for-trades/trades.js?v=100" defer></script>
+<script src="/for-trades/trades.js?v=101" defer></script>
 <div class="bm" id="book-modal" role="dialog" aria-modal="true" aria-labelledby="bm-title" hidden>
   <div class="bm-back" data-close></div>
   <div class="bm-box">

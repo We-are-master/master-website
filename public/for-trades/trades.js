@@ -1,34 +1,39 @@
-/* Fixfy for Trades: conversa da hero, rota do job presa na rolagem, contadores, barra do celular e agendamento. */
+/* Fixfy for Trades: abas com as telas do app, rota do job presa na rolagem, contadores, barra do celular e agendamento. */
 (function () {
   const d = document;
   const root = d.documentElement;
   root.classList.add('js');
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* ---------- hero: a conversa entra na ordem e recomeca; so anda com o celular na tela ---------- */
-  const chat = d.querySelector('.chat');
-  if (chat) {
-    const ms = [...chat.querySelectorAll('.m')];
-    if (calm) {
-      ms.forEach((m) => { if (!m.classList.contains('m-typing')) m.classList.add('on'); });
-    } else {
-      let timers = [];
-      const stop = () => { timers.forEach(clearTimeout); timers = []; };
-      const play = () => {
-        stop();
-        ms.forEach((m) => m.classList.remove('on'));
-        let end = 0;
-        ms.forEach((m) => {
-          const t = +m.dataset.t || 0; end = Math.max(end, t);
-          timers.push(setTimeout(() => {
-            ms.forEach((x) => { if (x.classList.contains('m-typing')) x.classList.remove('on'); });
-            m.classList.add('on');
-          }, t));
-        });
-        timers.push(setTimeout(play, end + 4200));
-      };
-      new IntersectionObserver(([e]) => { if (e.isIntersecting) play(); else stop(); }, { threshold: 0.35 }).observe(chat.closest('.phone') || chat);
-    }
+  /* ---------- telas do app: cada aba troca a tela; a barra laranja da aba marca o tempo e passa sozinha
+     (o fim da animacao da barra e o relogio; para com o mouse em cima, com foco, fora da tela ou depois de um clique) ---------- */
+  const win = d.querySelector('.win');
+  if (win) {
+    const tabs = [...win.querySelectorAll('[role="tab"]')];
+    const imgs = [...win.querySelectorAll('.win-screen img')];
+    const panel = win.querySelector('[role="tabpanel"]');
+    const pick = (i, focus) => {
+      tabs.forEach((t, k) => { const on = k === i; t.setAttribute('aria-selected', on ? 'true' : 'false'); t.tabIndex = on ? 0 : -1; });
+      imgs.forEach((m, k) => { const on = k === i; m.classList.toggle('on', on); if (on) m.removeAttribute('aria-hidden'); else m.setAttribute('aria-hidden', 'true'); });
+      panel.setAttribute('aria-labelledby', tabs[i].id);
+      if (focus) tabs[i].focus();
+    };
+    tabs.forEach((t, i) => t.addEventListener('click', () => { win.classList.add('manual'); pick(i); }));
+    win.querySelector('[role="tablist"]').addEventListener('keydown', (e) => {
+      const i = tabs.indexOf(d.activeElement);
+      if (i < 0) return;
+      const n = e.key === 'ArrowRight' ? i + 1 : e.key === 'ArrowLeft' ? i - 1 : e.key === 'Home' ? 0 : e.key === 'End' ? tabs.length - 1 : null;
+      if (n === null) return;
+      e.preventDefault();
+      win.classList.add('manual');
+      pick((n + tabs.length) % tabs.length, true);
+    });
+    win.addEventListener('animationend', (e) => {
+      if (win.classList.contains('manual') || e.animationName !== 'tabfill') return;
+      const i = tabs.indexOf(e.target);
+      if (i >= 0) pick((i + 1) % tabs.length);
+    });
+    new IntersectionObserver(([e]) => win.classList.toggle('idle', !e.isIntersecting), { threshold: 0.3 }).observe(win);
   }
 
   /* ---------- rota: a secao fica presa, o dia passa e a van fica parada embaixo do passo atual ---------- */
