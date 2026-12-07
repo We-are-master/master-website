@@ -1,257 +1,116 @@
-/* Fixfy for Trades: hero chat loop, 6-step flow, counters, calculator, demo booking. */
+/* Fixfy for Trades: abas com as telas do app, rota do job presa na rolagem, contadores, barra do celular e agendamento. */
 (function () {
-  'use strict';
-  const $ = (s, r = document) => r.querySelector(s);
-  const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const wait = (ms) => new Promise((r) => setTimeout(r, reduced ? 0 : ms));
-  /* hero só anda com o celular na tela: começa quando o trade chega nele e pausa se ele sair */
-  let phoneOn = false, phoneWake = [];
-  const whenPhoneOn = () => phoneOn ? Promise.resolve() : new Promise((r) => phoneWake.push(r));
-  const heroWait = async (ms) => { await whenPhoneOn(); await wait(ms); await whenPhoneOn(); };
-  document.documentElement.classList.add('js');
+  const d = document;
+  const root = d.documentElement;
+  root.classList.add('js');
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* ---------- hero: one customer, start to finish, on a loop ---------- */
-  const chat = $('#hero-chat');
-  const status = $('#hero-status');
-  const hfloat = $('#hero-float');
-  const TICK = '<svg class="tk" viewBox="0 0 16 11" aria-hidden="true"><path d="M1 6l3 3 6-7M6 9l1 .9 6.5-7.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-  const LOCK = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="9.5" rx="2" fill="currentColor"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>';
-  const STRIPE = '<span class="mc-stripe">' + LOCK + 'Secure payment with <b>Stripe</b></span>';
-  const IC = {
-    web: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>',
-    google: '<svg viewBox="0 0 24 24"><path d="M21 12.2c0-.7-.1-1.3-.2-1.9H12v3.6h5a4.3 4.3 0 0 1-1.9 2.8v2.3h3c1.8-1.6 2.9-4 2.9-6.8z" fill="#4285F4"/><path d="M12 21.5c2.5 0 4.6-.8 6.1-2.3l-3-2.3c-.8.6-1.9.9-3.1.9a5.4 5.4 0 0 1-5.1-3.7H3.8v2.4A9.5 9.5 0 0 0 12 21.5z" fill="#34A853"/><path d="M6.9 14.1a5.7 5.7 0 0 1 0-3.7V8H3.8a9.5 9.5 0 0 0 0 8.5z" fill="#FBBC05"/><path d="M12 6.3c1.4 0 2.6.5 3.6 1.4l2.7-2.7A9.5 9.5 0 0 0 3.8 8l3.1 2.4A5.4 5.4 0 0 1 12 6.3z" fill="#EA4335"/></svg>',
-    lead: '<svg viewBox="0 0 24 24"><path d="M12 2.5l7.5 3v6c0 4.6-3.2 8.6-7.5 10-4.3-1.4-7.5-5.4-7.5-10v-6z" fill="currentColor"/><path d="M8.5 12l2.5 2.5 4.5-5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-    bolt: '<svg viewBox="0 0 24 24"><path d="M13 2L4.5 13.5H11L10 22l8.5-11.5H12z" fill="currentColor"/></svg>',
-    check: '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-    doc: '<svg viewBox="0 0 24 24"><path d="M6 2.5h8l4 4v15H6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 12h6M9 16h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
-    xero: '<img src="/for-trades/logos/xero.png" alt="">',
-    star: '<svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-3-5.4 3 1.1-6L3.2 9.4l6.1-.8z" fill="currentColor"/></svg>',
-    cam: '<svg viewBox="0 0 24 24"><rect x="3" y="6.5" width="18" height="13" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="13" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.5 6.5L10 4h4l1.5 2.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>',
-  };
-  const CASES = [
-    { full: 'Sarah Mitchell', talk: ["Hi, my kitchen tap is leaking under the sink. Can someone come this week?", "Hi Sarah, Harvey here from Rivington Plumbing 👋 Sorry to hear that! Is it dripping from the tap itself or from the pipe underneath?", "The pipe underneath, there's a little puddle in the cupboard", "Sounds like the tap connector, that's a quick fix. Could you do Thursday, 8 to 10am?", "Thursday's great. How much would it be?", "£95 all in, parts and labour. Here's your quote. A £30 deposit locks in Thursday for you:"], ini: 'SM', av: '#7C5CFF', src: 'web', srcName: 'your website', app: 'Your Website', srcLabel: 'New enquiry from your website', name: 'Sarah', ask: 'Hi, my kitchen tap is leaking under the sink. Can someone come this week?', slot: 'Thursday 8 to 10am', day: 'Thu 26 Nov', job: 'Replace tap connector', price: 95, dep: 30, ref: '1047', t0: '21:47', t1: '21:49', done: 'Thu 26 Nov · 09:40' },
-    { full: 'James Okafor', talk: ["Hi, our bathroom radiator is stone cold. Are you free Friday?", "Morning James, Harvey from Rivington Plumbing 👋 Is it just that one radiator, or the whole house?", "Just the bathroom one, the rest are fine", "Probably a stuck valve then. I can get someone to you Friday, 1 to 3pm. Does that work?", "Yes please. What's the cost?", "£140 to replace the valve, parts and labour included. Here's the quote, £40 deposit books Friday:"], ini: 'JO', av: '#0EA5A4', src: 'google', srcName: 'Google', app: 'Google Business', srcLabel: 'New message from Google', name: 'James', ask: 'Hi, our radiator in the bathroom is stone cold. Are you free Friday?', slot: 'Friday 1 to 3pm', day: 'Fri 27 Nov', job: 'Replace radiator valve', price: 140, dep: 40, ref: '1052', t0: '07:12', t1: '07:15', done: 'Fri 27 Nov · 14:25' },
-    { full: 'Priya Shah', talk: ["Hi, I need an outside tap fitted before winter. How much would that be?", "Hi Priya, Harvey from Rivington Plumbing 👋 Happy to help. Is the kitchen sink on the same wall where you'd like the tap?", "Yes, it's right behind the sink", "Perfect, that keeps it simple. We could do Monday, 10am to 12pm?", "Monday works. Can you send me a price?", "Of course. £120 all in, including a frost-proof tap. Here's your quote, £40 deposit holds Monday:"], ini: 'PS', av: '#E0679A', src: 'lead', srcName: 'Checkatrade', app: 'Checkatrade', srcLabel: 'New lead from Checkatrade', name: 'Priya', ask: 'Hi, I need an outside tap fitted before winter. How much would that be?', slot: 'Monday 10am to 12pm', day: 'Mon 30 Nov', job: 'Fit outside tap', price: 120, dep: 40, ref: '1058', t0: '18:31', t1: '18:34', done: 'Mon 30 Nov · 11:50' },
-  ];
-  const gbp = (n) => '£' + n.toFixed(2);
-  function talkSteps(c) {
-    const out = [];
-    c.talk.forEach((line, i) => {
-      if (i % 2 === 0) out.push({ t: 'in', html: line, at: c.t0, pause: i === 0 ? 900 : 1000 });
-      else {
-        out.push({ t: 'typing', pause: i === 1 ? 1100 : 900 });
-        out.push({ t: 'out', html: line, at: c.t0, pause: 1100, float: i === 1 ? { pos: 'b', ic: 'bolt', tone: 'coral', b: 'Replied in 38 seconds', s: 'While you were on a job' } : null });
-      }
+  /* ---------- telas do app: cada aba troca a tela; a barra laranja da aba marca o tempo e passa sozinha
+     (o fim da animacao da barra e o relogio; para com o mouse em cima, com foco, fora da tela ou depois de um clique) ---------- */
+  const win = d.querySelector('.win');
+  if (win) {
+    const tabs = [...win.querySelectorAll('[role="tab"]')];
+    const imgs = [...win.querySelectorAll('.win-screen img')];
+    const panel = win.querySelector('[role="tabpanel"]');
+    const pick = (i, focus) => {
+      tabs.forEach((t, k) => { const on = k === i; t.setAttribute('aria-selected', on ? 'true' : 'false'); t.tabIndex = on ? 0 : -1; });
+      imgs.forEach((m, k) => { const on = k === i; m.classList.toggle('on', on); if (on) m.removeAttribute('aria-hidden'); else m.setAttribute('aria-hidden', 'true'); });
+      panel.setAttribute('aria-labelledby', tabs[i].id);
+      if (focus) tabs[i].focus();
+    };
+    tabs.forEach((t, i) => t.addEventListener('click', () => { win.classList.add('manual'); pick(i); }));
+    win.querySelector('[role="tablist"]').addEventListener('keydown', (e) => {
+      const i = tabs.indexOf(d.activeElement);
+      if (i < 0) return;
+      const n = e.key === 'ArrowRight' ? i + 1 : e.key === 'ArrowLeft' ? i - 1 : e.key === 'Home' ? 0 : e.key === 'End' ? tabs.length - 1 : null;
+      if (n === null) return;
+      e.preventDefault();
+      win.classList.add('manual');
+      pick((n + tabs.length) % tabs.length, true);
     });
-    return out;
+    win.addEventListener('animationend', (e) => {
+      if (win.classList.contains('manual') || e.animationName !== 'tabfill') return;
+      const i = tabs.indexOf(e.target);
+      if (i >= 0) pick((i + 1) % tabs.length);
+    });
+    new IntersectionObserver(([e]) => win.classList.toggle('idle', !e.isIntersecting), { threshold: 0.3 }).observe(win);
   }
-  function script(c) {
-    const bal = c.price - c.dep;
-    return [
-      { t: 'src', html: '<span class="src-ic src-ic--' + c.src + '">' + IC[c.src] + '</span>' + c.srcLabel, pause: 1300, notif: { app: c.src, name: c.app, t: 'New enquiry', b: c.full + ': ' + c.talk[0] } },
-      ...talkSteps(c),
-      { t: 'card', html: '<div class="mc"><span class="mc-tag">Quote · Q-' + c.ref + '</span><div class="mc-row"><span>' + c.job + '<br><em>Parts and labour</em></span><b>' + gbp(c.price) + '</b></div><div class="mc-dep">Deposit today <b>' + gbp(c.dep) + '</b></div></div><span class="mc-btn">Accept · Pay ' + gbp(c.dep).replace('.00', '') + ' deposit</span>' + STRIPE, at: c.t0, pause: 1800 },
-      { t: 'in', html: 'Perfect, paying now 👍', at: c.t1, pause: 800 },
-      { t: 'paid', html: gbp(c.dep).replace('.00', '') + ' deposit paid via Stripe · Booked ' + c.day, pause: 2200, notif: { app: 'stripe', name: 'Stripe', t: 'Payment received', b: gbp(c.dep) + ' from ' + c.full + ' · Deposit Q-' + c.ref }, float: { pos: 'a', ic: 'check', tone: 'green', b: 'Job booked', s: c.day + ' · in your diary' } },
-      { t: 'time', html: c.done, pause: 2000, done: c.job },
-      { t: 'out', html: 'All done ✅ Here is your job report and the invoice for the balance.', at: c.done.split('· ')[1], pause: 800, float: { pos: 'b', ic: 'cam', tone: 'blue', b: 'Job report sent', s: 'Before and after photos' } },
-      { t: 'report', html: '<div class="mc"><span class="mc-tag">Job report · JOB-' + c.ref + '</span><div class="hrp"><span class="hrp-ph hrp-ph--b"><i>Before</i></span><span class="hrp-ph hrp-ph--a"><i>After</i></span></div></div>', at: c.done.split('· ')[1], pause: 1300 },
-      { t: 'card', html: '<div class="mc"><span class="mc-tag mc-tag--navy">Invoice · INV-' + c.ref + '</span><div class="mc-row"><span>' + c.job + '<br><em>Less deposit ' + gbp(c.dep) + '</em></span><b>' + gbp(bal) + '</b></div></div><span class="mc-btn">Pay ' + gbp(bal).replace('.00', '') + ' now</span>' + STRIPE, at: c.done.split('· ')[1], pause: 1700, float: { pos: 'a', ic: 'doc', tone: 'navy', b: 'Invoice sent', s: 'Balance ' + gbp(bal).replace('.00', '') + ', pay by card' } },
-      { t: 'in', html: 'Paid. Great job, thanks! 🙌', at: c.done.split('· ')[1], pause: 800 },
-      { t: 'paid', html: gbp(bal).replace('.00', '') + ' paid via Stripe · Invoice settled', pause: 2400, notif: { app: 'stripe', name: 'Stripe', t: 'Payment received', b: gbp(bal) + ' from ' + c.full + ' · INV-' + c.ref }, float: { pos: 'b', ic: 'xero', tone: 'xero', b: 'Reconciled in Xero', s: 'INV-' + c.ref + ' marked as paid' } },
-      { t: 'typing', pause: 900 },
-      { t: 'out', html: 'Thanks ' + c.name + '! Would you mind leaving us a quick Google review? ⭐', at: c.done.split('· ')[1], pause: 2600, float: { pos: 'c', ic: 'star', tone: 'amber', b: 'Review request sent', s: 'More 5-star reviews on Google' } },
-    ];
-  }
-  function bubble(step) {
-    const el = document.createElement('div');
-    if (step.t === 'typing') { el.className = 'msg out typing'; el.innerHTML = '<span class="by">Harvey</span><span class="dots"><i></i><i></i><i></i></span>'; return el; }
-    const cls = { card: 'out card', report: 'out card', src: 'sys src', time: 'sys time', paid: 'paid' }[step.t] || step.t;
-    el.className = 'msg ' + cls;
-    const mine = step.t === 'out' || step.t === 'card' || step.t === 'report';
-    el.innerHTML = (mine ? '<span class="by">Harvey</span>' : '') + step.html + (step.at ? '<small>' + step.at + (mine ? TICK : '') + '</small>' : '');
-    return el;
-  }
-  const clock = $('.ios-time');
-  const notif = $('#hero-notif'), hName = $('#hero-name'), hAv = $('#hero-av');
-  function setContact(c) {
-    if (hName) hName.textContent = c.full;
-    if (hAv) { hAv.textContent = c.ini; hAv.style.background = c.av; }
-    if (status) status.textContent = 'via ' + c.srcName;
-    if (clock) clock.textContent = c.t0;
-  }
-  const doneEl = $('#hero-done');
-  function showDone(job, when) {
-    if (!doneEl) return;
-    doneEl.querySelector('small').textContent = job + ' · ' + when;
-    doneEl.classList.remove('show'); void doneEl.offsetWidth; doneEl.classList.add('show');
-    setTimeout(() => doneEl.classList.remove('show'), 1700);
-  }
-  let notifTimer = null;
-  function showNotif(n) {
-    if (!notif) return;
-    clearTimeout(notifTimer);
-    notif.innerHTML = '<span class="n-ic n-ic--' + n.app + '">' + (n.app === 'stripe' ? 'S' : IC[n.app]) + '</span><div class="n-txt"><div class="n-top"><b>' + n.name + '</b><span>now</span></div><div class="n-t">' + n.t + '</div><div class="n-b">' + n.b + '</div></div>';
-    notif.classList.remove('show'); void notif.offsetWidth; notif.classList.add('show');
-    notifTimer = setTimeout(() => notif.classList.remove('show'), 2600);
-  }
-  let floatTimer = null;
-  function flashFloat(f) {
-    if (!hfloat || !f) return;
-    clearTimeout(floatTimer);
-    hfloat.classList.remove('show');
-    setTimeout(() => {
-      hfloat.className = 'float pos-' + f.pos;
-      hfloat.innerHTML = '<span class="f-ic f-ic--' + f.tone + '">' + IC[f.ic] + '</span><div><b>' + f.b + '</b><small>' + f.s + '</small></div>';
-      void hfloat.offsetWidth;
-      hfloat.classList.add('show');
-      floatTimer = setTimeout(() => hfloat.classList.remove('show'), 2000);
-    }, 120);
-  }
-  /* como no WhatsApp: a conversa comeca no topo e, quando enche a tela, rola para cima ate a ultima mensagem */
-  const follow = () => chat.scrollTo({ top: chat.scrollHeight, behavior: reduced ? 'auto' : 'smooth' });
-  async function heroLoop() {
-    if (!chat) return;
-    const phoneEl = chat.closest('.phone') || chat;
-    new IntersectionObserver(([e]) => {
-      phoneOn = e.isIntersecting;
-      if (phoneOn) { phoneWake.forEach((r) => r()); phoneWake = []; }
-    }, { threshold: 0.6 }).observe(phoneEl);
-    if (reduced) { script(CASES[0]).filter((s) => s.t !== 'typing').slice(0, 7).forEach((s) => chat.appendChild(bubble(s))); return; }
-    for (let n = 0; ; n++) {
-      const c = CASES[n % CASES.length];
-      await whenPhoneOn();
-      chat.classList.remove('fade');
-      chat.innerHTML = '';
-      setContact(c);
-      for (const step of script(c)) {
-        const el = bubble(step);
-        chat.appendChild(el);
-        follow();
-        if (step.t === 'typing') {
-          await heroWait(step.pause);
-          el.remove();
-          continue;
-        }
-        if (step.float) flashFloat(step.float);
-        if (step.notif) showNotif(step.notif);
-        if (step.done) showDone(step.done, step.html);
-        if (step.t === 'time' && clock) clock.textContent = step.html.split('· ')[1];
-        await heroWait(step.pause);
-      }
-      chat.classList.add('fade');
-      await heroWait(700);
+
+  /* ---------- rota: a secao fica presa, o dia passa e a van fica parada embaixo do passo atual ---------- */
+  const route = d.querySelector('.route');
+  const track = d.querySelector('.route-track');
+  const view = d.querySelector('.route-view');
+  const van = d.querySelector('.route-van');
+  const stops = [...d.querySelectorAll('.stop')];
+  if (route && track && stops.length) {
+    if (calm) {
+      root.classList.add('no-pin');
+    } else {
+      let ticking = false, last = -1;
+      const place = () => {
+        const f = stops[0];
+        if (van) van.style.left = Math.round(f.offsetLeft + f.offsetWidth / 2 - van.offsetWidth / 2) + 'px';
+      };
+      const update = () => {
+        ticking = false;
+        const total = route.offsetHeight - innerHeight;
+        const p = total > 0 ? Math.min(1, Math.max(0, -route.getBoundingClientRect().top / total)) : 0;
+        const span = stops[stops.length - 1].offsetLeft - stops[0].offsetLeft;
+        const x = -p * span;
+        track.style.transform = `translate3d(${x.toFixed(1)}px,0,0)`;
+        view.style.setProperty('--road', x.toFixed(1) + 'px');
+        const i = Math.round(p * (stops.length - 1));
+        if (i !== last) { last = i; stops.forEach((s, k) => s.classList.toggle('here', k === i)); }
+      };
+      const ask = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+      addEventListener('scroll', ask, { passive: true });
+      addEventListener('resize', () => { place(); ask(); });
+      if (van && !van.complete) van.addEventListener('load', place);
+      place(); update();
     }
   }
-  heroLoop();
 
-  /* ---------- flow: 6 scenes, auto-advance while in view ---------- */
-  const flow = $('.flow');
-  const steps = $$('.fs');
-  const scenes = $$('.scene');
-  const DUR = 4600;
-  let cur = 0, timer = null, inView = false, hover = false;
-  $$('.money-bars i').forEach((b, i) => b.style.setProperty('--i', i));
-  function show(i) {
-    cur = (i + scenes.length) % scenes.length;
-    steps.forEach((s, k) => {
-      s.classList.toggle('on', k === cur);
-      s.classList.toggle('done', k < cur);
-      s.style.setProperty('--dur', DUR + 'ms');
-      const bar = s.querySelector('.fs-bar i');
-      if (k === cur && bar) { bar.style.animation = 'none'; void bar.offsetWidth; bar.style.animation = ''; }
-    });
-    scenes.forEach((sc, k) => {
-      if (k === cur) { sc.classList.remove('on'); void sc.offsetWidth; sc.classList.add('on'); }
-      else sc.classList.remove('on');
-    });
-    if (cur === 3) countMoney();
-    schedule();
-  }
-  function schedule() {
-    clearTimeout(timer);
-    if (reduced || !inView || hover) return;
-    timer = setTimeout(() => show(cur + 1), DUR);
-  }
-  steps.forEach((s, k) => s.addEventListener('click', () => { show(k); }));
-  if (flow) {
-    flow.addEventListener('mouseenter', () => { hover = true; flow.classList.add('paused'); clearTimeout(timer); });
-    flow.addEventListener('mouseleave', () => { hover = false; flow.classList.remove('paused'); show(cur); });
-    new IntersectionObserver((es) => {
-      es.forEach((e) => {
-        const was = inView; inView = e.isIntersecting;
-        if (inView && !was) show(cur); else if (!inView) clearTimeout(timer);
-      });
-    }, { threshold: 0.35 }).observe(flow);
-  }
-  function countMoney() {
-    const el = $('#money-n');
-    if (!el) return;
-    animateNumber(el, 1210, 1240, 900, true);
-  }
+  /* ---------- aparecer ao rolar ---------- */
+  const rio = new IntersectionObserver((es) => es.forEach((e) => {
+    if (e.isIntersecting) { e.target.classList.add('seen'); rio.unobserve(e.target); }
+  }), { threshold: 0.15, rootMargin: '0px 0px -6% 0px' });
+  d.querySelectorAll('.reveal').forEach((el) => rio.observe(el));
 
-  /* ---------- counters ---------- */
-  function fmt(n, sep) { return sep ? Math.round(n).toLocaleString('en-GB') : String(Math.round(n)); }
-  function animateNumber(el, from, to, ms, sep) {
-    if (reduced) { el.textContent = fmt(to, sep); return; }
-    const t0 = performance.now();
-    function tick(t) {
-      const p = Math.min(1, (t - t0) / ms);
-      const e = 1 - Math.pow(1 - p, 3);
-      el.textContent = fmt(from + (to - from) * e, sep);
-      if (p < 1) requestAnimationFrame(tick);
-    }
+  /* ---------- contador: £5,901 sobe quando aparece ---------- */
+  const fmt = (n, sep) => (sep ? Math.round(n).toLocaleString('en-GB') : String(Math.round(n)));
+  const cio = new IntersectionObserver((es) => es.forEach((e) => {
+    if (!e.isIntersecting) return;
+    cio.unobserve(e.target);
+    const el = e.target, to = +el.dataset.count, pre = el.dataset.prefix || '', sep = !!el.dataset.sep;
+    if (calm) return;
+    const t0 = performance.now(), ms = 1400;
+    const tick = (t) => {
+      const k = Math.min(1, (t - t0) / ms), ease = 1 - Math.pow(1 - k, 3);
+      el.textContent = pre + fmt(to * ease, sep);
+      if (k < 1) requestAnimationFrame(tick);
+    };
     requestAnimationFrame(tick);
-  }
-  const counters = $$('.countup');
-  counters.forEach((c) => { c.textContent = fmt(Number(c.dataset.to), c.dataset.sep); });
-  const cio = new IntersectionObserver((es) => {
-    es.forEach((e) => {
-      if (!e.isIntersecting) return;
-      const c = e.target; cio.unobserve(c);
-      animateNumber(c, 0, Number(c.dataset.to), 1400, c.dataset.sep);
-    });
-  }, { threshold: 0.6 });
-  counters.forEach((c) => cio.observe(c));
+  }), { threshold: 0.6 });
+  d.querySelectorAll('[data-count]').forEach((el) => cio.observe(el));
 
-  /* ---------- reveal + compare bars ---------- */
-  const rvTargets = $$('.pain, .feat, .tl li, .pn, .plan, .calc, .book, .int, .how-card, .week, .prod, .wf, .hub');
-  rvTargets.forEach((el) => el.classList.add('rv'));
-  const rio = new IntersectionObserver((es) => {
-    es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); rio.unobserve(e.target); } });
-  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-  rvTargets.forEach((el) => rio.observe(el));
-  // Anything already on screen at load shows straight away.
-  requestAnimationFrame(() => rvTargets.forEach((el) => { if (el.getBoundingClientRect().top < innerHeight) el.classList.add('in'); }));
-  const cmp = $('.compare');
-  if (cmp) new IntersectionObserver((es, o) => { es.forEach((e) => { if (e.isIntersecting) { cmp.classList.add('seen'); o.disconnect(); } }); }, { threshold: 0.4 }).observe(cmp);
-
-  /* ---------- sticky CTA on phones ---------- */
-  const sticky = $('.sticky-cta');
-  const hero = $('.hero');
-  const book = $('#book');
-  if (sticky && hero && book) {
+  /* ---------- barra "Book a free demo" no celular: aparece depois da hero, some perto do #book ---------- */
+  const dock = d.getElementById('dock');
+  const hero = d.querySelector('.hero');
+  const book = d.getElementById('book');
+  if (dock && hero && book) {
     let pastHero = false, atBook = false;
-    const upd = () => sticky.classList.toggle('show', pastHero && !atBook);
+    const btn = dock.querySelector('a');
+    const upd = () => {
+      const on = pastHero && !atBook;
+      dock.classList.toggle('show', on);
+      dock.setAttribute('aria-hidden', on ? 'false' : 'true');
+      if (btn) btn.tabIndex = on ? 0 : -1;
+    };
     new IntersectionObserver(([e]) => { pastHero = !e.isIntersecting; upd(); }).observe(hero);
     new IntersectionObserver(([e]) => { atBook = e.isIntersecting; upd(); }, { threshold: 0.05 }).observe(book);
   }
-
-  /* ---------- calculator ---------- */
-  const mIn = $('#calc-margin'), mRange = $('#calc-range'), jobsOut = $('#calc-jobs'), gainOut = $('#calc-gain');
-  function calc(v) {
-    const m = Math.max(1, Number(v) || 0);
-    jobsOut.textContent = String(Math.max(1, Math.ceil(197 / m)));
-    gainOut.textContent = '£' + Math.round(m * 4).toLocaleString('en-GB');
-  }
-  if (mIn && mRange) {
-    mIn.addEventListener('input', () => { mRange.value = mIn.value; calc(mIn.value); });
-    mRange.addEventListener('input', () => { mIn.value = mRange.value; calc(mRange.value); });
-    calc(mIn.value);
-  }
-
 })();
+
 
 /* agendamento pelo Cal.com: evento "Fixfy for Trades demo" (20 min, seg a sex 8h a 12h UK, 6 horários por dia).
    O embed escolhe o dia e depois mostra os horários; detalhes do evento (nome, descrição) ficam escondidos. */
@@ -433,124 +292,4 @@ function booker(el, ns) {
   document.querySelectorAll('a[href="#book"]').forEach((a) => a.addEventListener('click', open));
   m.querySelectorAll('[data-close]').forEach((b) => b.addEventListener('click', close));
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !m.hidden) close(); });
-})();
-
-/* "Watch Harvey work" centraliza o celular da hero */
-document.querySelectorAll('a[href="#watch"]').forEach((a) => a.addEventListener('click', (e) => {
-  const ph = document.querySelector('#watch .phone') || document.getElementById('watch');
-  if (!ph) return;
-  e.preventDefault();
-  ph.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
-}));
-
-/* risca o destaque da headline quando ela entra na tela */
-(function () {
-  const hs = document.querySelectorAll('.h2 .hl');
-  if (!hs.length) return;
-  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('seen'); io.unobserve(e.target); } }), { threshold: 0.6 });
-  hs.forEach((h) => io.observe(h.closest('.h2')));
-})();
-
-/* workflow steps light up as you scroll */
-(() => {
-  const list = document.querySelector('.wf-steps');
-  if (!list || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const items = [...list.children];
-  const loop = document.querySelector('.wf-loop');
-  list.classList.add('wf-anim');
-  if (loop) loop.classList.add('wf-anim-loop');
-  let ticking = false;
-  const update = () => {
-    ticking = false;
-    const vh = innerHeight;
-    const r = list.getBoundingClientRect();
-    const vertical = matchMedia('(max-width: 980px)').matches;
-    let p;
-    if (vertical) {
-      const point = vh * 0.62;
-      p = (point - r.top) / r.height;
-    } else {
-      p = (vh * 0.85 - r.top) / (vh * 0.45);
-    }
-    p = Math.max(0, Math.min(1, p));
-    list.style.setProperty('--p', p.toFixed(3));
-    items.forEach((li, i) => {
-      let on;
-      if (vertical) {
-        const ic = li.querySelector('.wf-ic').getBoundingClientRect();
-        on = ic.top + ic.height / 2 <= r.top + p * r.height + 2;
-      } else {
-        on = p >= (i / (items.length - 1)) * 0.98;
-      }
-      li.classList.toggle('is-on', on);
-    });
-    if (loop) loop.classList.toggle('is-on', p >= 0.98);
-  };
-  const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
-  addEventListener('scroll', onScroll, { passive: true });
-  addEventListener('resize', onScroll);
-  update();
-})();
-
-
-/* Black Friday: a barra e o cartao de preco contam ate o prazo fixo; depois tudo que e da oferta some */
-(() => {
-  const bar = document.querySelector('.promo');
-  if (!bar) return;
-  const end = Date.parse(bar.dataset.ends);
-  const outs = document.querySelectorAll('[data-cd]');
-  const pad = (n) => String(n).padStart(2, '0');
-  let t = 0;
-  const tick = () => {
-    const ms = end - Date.now();
-    if (!(ms > 0)) { document.body.classList.add('promo-off'); clearInterval(t); return; }
-    const s = Math.floor(ms / 1000);
-    const d = Math.floor(s / 86400), h = Math.floor(s / 3600) % 24, m = Math.floor(s / 60) % 60, sec = s % 60;
-    const u = (v, l) => '<span class="cd-u"><b>' + v + '</b><small>' + l + '</small></span>';
-    const html = (d ? u(d, 'd') : '') + u(pad(h), 'h') + u(pad(m), 'm') + u(pad(sec), 's');
-    outs.forEach((o) => { o.innerHTML = html; });
-  };
-  if (Date.now() < end) t = setInterval(tick, 1000);
-  tick();
-})();
-
-
-/* hero partner faces: hover (or tap) opens their review */
-(() => {
-  const wrap = document.querySelector('.hero-proof');
-  if (!wrap) return;
-  const pop = wrap.querySelector('.hp-pop');
-  const faces = [...wrap.querySelectorAll('.hp-face')];
-  const R = [
-    ['01-plumber', 'Mark Bennett', 'Plumber', 'While I\u2019m under a sink, Harvey handles the first customer messages and collects the job details. I can pick things up when I\u2019m ready.'],
-    ['02-electrician', 'Daniel Brooks', 'Electrician', 'Harvey keeps enquiries moving while I\u2019m on site. I finish the job knowing which customers need a quote or a callback.'],
-    ['03-builder', 'Paul Henderson', 'Builder', 'Harvey helps keep quotes, deposit requests and invoices moving. There\u2019s less paperwork waiting for me when I get home.'],
-    ['04-handyman', 'Adam Shah', 'Handyman', 'Customers message at all hours. Harvey handles routine questions on WhatsApp, so every reply doesn\u2019t have to come from me.'],
-  ];
-  const canHover = matchMedia('(hover: hover)').matches;
-  const hint = wrap.querySelector('.hp-hint');
-  let cur = -1, t = 0;
-  const esc = (x) => x.replace(/[&<>"]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
-  const open = (i) => {
-    clearTimeout(t);
-    if (cur === i && !pop.hidden) return;
-    cur = i;
-    const [f, n, trade, q] = R[i];
-    pop.innerHTML = `<div class="hp-pop-top"><img src="/for-trades/partners/${f}.jpg" alt=""/><div><b>${esc(n)}</b><small>${esc(trade)} <i>\u00b7</i> London</small></div></div><blockquote>\u201c${esc(q)}\u201d</blockquote><span class="hp-pop-tag">Fixfy partner</span>`;
-    faces.forEach((b, k) => b.classList.toggle('is-on', k === i));
-    pop.hidden = false;
-    pop.style.animation = 'none'; void pop.offsetWidth; pop.style.animation = '';
-    const fr = faces[i].getBoundingClientRect(), pr = pop.getBoundingClientRect();
-    pop.style.setProperty('--ox', Math.max(18, Math.min(pr.width - 18, fr.left + fr.width / 2 - pr.left)) + 'px');
-  };
-  const close = () => { pop.hidden = true; cur = -1; faces.forEach((b) => b.classList.remove('is-on')); };
-  const later = () => { clearTimeout(t); t = setTimeout(close, 180); };
-  faces.forEach((b, i) => {
-    if (canHover) { b.addEventListener('mouseenter', () => open(i)); b.addEventListener('mouseleave', later); }
-    b.addEventListener('focus', () => open(i));
-    b.addEventListener('click', (e) => { e.stopPropagation(); if (cur === i && !pop.hidden && !canHover) close(); else open(i); });
-  });
-  if (canHover) { pop.addEventListener('mouseenter', () => clearTimeout(t)); pop.addEventListener('mouseleave', later); }
-  document.addEventListener('click', (e) => { if (!wrap.contains(e.target)) close(); });
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
 })();

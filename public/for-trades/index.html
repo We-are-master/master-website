@@ -2,14 +2,20 @@
 <html lang="en-GB">
 <head>
 <meta charset="utf-8"/>
-<title>Fixfy for Trades · Your AI office assistant for £197/month</title>
+<title>Fixfy for Trades · Job management app with an AI office admin built in</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
-<meta name="description" content="Harvey, your AI office assistant, answers every enquiry in seconds, sends the quote, takes the deposit, chases the invoice and asks for the review. £197 a month, no setup fee."/>
+<meta name="description" content="The job management app for UK trades: jobs, quotes, diary, invoices and your team in one place, with Harvey, an AI office admin, built in. Plans from £49 a month, VAT included."/>
+<meta name="theme-color" content="#020040"/>
+<meta property="og:title" content="Fixfy for Trades · One app for the whole business, with Harvey built in"/>
+<meta property="og:description" content="Jobs, quotes, diary, invoices and team in one app. Harvey, the AI office admin, runs it while you're on the tools."/>
+<meta property="og:image" content="https://www.getfixfy.com/for-trades/cast/h-acena.webp"/>
 <link rel="icon" type="image/png" href="/favicon.png"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Inter:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap"/>
-<link rel="stylesheet" href="/for-trades/trades.css?v=76"/>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,500..800&family=Geist:wght@400..700&family=Geist+Mono:wght@500;600&display=swap"/>
+<link rel="preload" as="image" href="/for-trades/cast/h-acena.webp" fetchpriority="high"/>
+<script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="/for-trades/trades.css?v=106"/>
 <script>
 /* Cookies (PECR): nada que rastreia roda antes do sim. A escolha é a mesma do
    site principal (localStorage cookieConsent), então quem já respondeu lá não
@@ -45,373 +51,340 @@
 </script>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 
-<!-- ================= PROMO BAR (Black Friday, real fixed deadline) ================= -->
-<div class="promo" data-ends="2026-11-30T18:00:00Z" role="region" aria-label="Black Friday offer">
-  <div class="wrap promo-in">
-    <div class="promo-l">
-      <span class="promo-tag">Black Friday</span>
-      <span class="promo-txt"><span class="promo-long"><s>£297</s> <b>£197/month</b> + website and Google profile <b>free</b> (worth £559). Ends Sunday, 6pm.</span><span class="promo-short"><s>£297</s> <b>£197</b> + free website</span><span class="promo-xs"><b>£197</b> + free website</span></span>
-    </div>
-    <div class="promo-cd" aria-live="off"><span class="promo-cd-l">Ends in</span><span class="cd" data-cd>Sun 30 Nov, 6pm</span></div>
-    <a href="#price" class="promo-cta">See the offer <span class="arr">→</span></a>
-  </div>
-</div>
-
-<!-- ================= NAV ================= -->
-<nav class="nav">
-  <div class="wrap nav-in">
-    <a href="/for-trades" class="brand" aria-label="Fixfy for Trades">
-      <img src="/brand/fixfy-primary-white.png" alt="Fixfy" class="brand-logo"/>
-      <span class="brand-tag">for Trades</span>
+<header class="top" id="top">
+  <div class="wrap top-in">
+    <a class="brand" href="/for-trades" aria-label="Fixfy for Trades, home">
+      <img src="/brand/fixfy-primary-white.png" alt="Fixfy" width="92" height="28"/>
+      <span>for Trades</span>
     </a>
-    <div class="nav-links">
-      <a href="#included">What you get</a>
-      <a href="#integrations">Integrations</a>
+    <nav class="top-nav" aria-label="Main">
+      <a href="#app">The app</a>
       <a href="#how">How Harvey works</a>
-      <a href="#price">Price</a>
-    </div>
-    <div class="nav-cta">
-      <a href="https://trades.getfixfy.com/entrar" class="btn btn-ghost btn-sm">Sign in</a>
-      <a href="#book" class="btn btn-primary btn-sm">Book a demo <span class="arr">→</span></a>
-    </div>
-  </div>
-</nav>
-
-<!-- ================= 1. HERO (Attention) ================= -->
-<header class="hero">
-  <div class="hero-glow" aria-hidden="true"></div>
-  <div class="wrap hero-grid">
-    <div class="hero-copy">
-      <span class="eyebrow eyebrow--dark"><span class="dot-live"></span> For plumbers, electricians, builders and handymen</span>
-      <h1 class="display hero-h1">More jobs. Less admin. <span class="hl">Evenings back.</span></h1>
-      <p class="lead lead--dark">Meet Harvey, your AI office assistant. He answers every enquiry in seconds, sends the quote, takes the deposit and chases the invoice. <b>You stay on the tools.</b></p>
-      <ul class="hero-get">
-        <li><b>Replies in seconds, 24/7</b><span>WhatsApp, email, website and Google.</span></li>
-        <li><b>Quotes and deposits</b><span>From your prices, paid by card.</span></li>
-        <li><b>Invoices chased for you</b><span>Until the money is in the bank.</span></li>
-        <li><b>5-star reviews on autopilot</b><span>Asked for after every job.</span></li>
-      </ul>
-      <a class="hero-offer" href="#price" data-promo><span class="ho-tag">Black Friday</span><span class="ho-txt"><s>£297</s> <b>£197/month</b> + free website and Google profile</span><span class="arr" aria-hidden="true">↓</span></a>
-      <div class="hero-act">
-      <div class="hero-cta">
-        <a href="#book" class="btn btn-primary btn-lg">Book a free demo <span class="arr">→</span></a>
-        <a href="#watch" class="btn btn-ghost btn-lg">Watch Harvey work</a>
-      </div>
-      <div class="hero-proof">
-        <div class="hp-pill">
-          <div class="hp-stack">
-          <button type="button" class="hp-face" data-i="0" aria-label="Read Mark Bennett's review"><img class="hp-av" src="/for-trades/partners/01-plumber.jpg" alt="" width="42" height="42"/></button>
-          <button type="button" class="hp-face" data-i="1" aria-label="Read Daniel Brooks's review"><img class="hp-av" src="/for-trades/partners/02-electrician.jpg" alt="" width="42" height="42"/></button>
-          <button type="button" class="hp-face" data-i="2" aria-label="Read Paul Henderson's review"><img class="hp-av" src="/for-trades/partners/03-builder.jpg" alt="" width="42" height="42"/></button>
-          <button type="button" class="hp-face" data-i="3" aria-label="Read Adam Shah's review"><img class="hp-av" src="/for-trades/partners/04-handyman.jpg" alt="" width="42" height="42"/></button>
-          </div>
-          <div class="hp-txt">
-            <b>Rated 4.9 by trades</b>
-            <small class="hp-rate"><span class="stars" style="--r:4.9" aria-label="Rated 4.9 out of 5">★★★★★</span>8 partner reviews</small>
-          </div>
-        </div>
-        <div class="hp-pop" role="dialog" aria-live="polite" hidden></div>
-      </div>
-      </div>
-    </div>
-
-    <div class="hero-stage" id="watch" aria-label="Illustration: your phone while Harvey looks after a customer">
-      <div class="stage-glow" aria-hidden="true"></div>
-      <div class="phone">
-        <span class="phone-btn phone-btn--a"></span><span class="phone-btn phone-btn--b"></span><span class="phone-btn phone-btn--c"></span>
-        <div class="screen">
-          <div class="ios-notif" id="hero-notif" aria-hidden="true"></div>
-          <div class="done-burst" id="hero-done" aria-hidden="true"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="23"/><path d="M15 27l7 7 15-16"/></svg><b>Job done</b><small></small></div>
-          <div class="ios-bar"><span class="ios-time">21:47</span><span class="island"></span><span class="ios-ic"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 26 12"><rect x=".5" y=".5" width="22" height="11" rx="3.5" fill="none" stroke="currentColor" opacity=".45"/><rect x="2.5" y="2.5" width="15" height="7" rx="2"/><rect x="24" y="4" width="1.6" height="4" rx=".8" opacity=".45"/></svg></span></div>
-          <div class="wa-head">
-            <svg class="wa-back" viewBox="0 0 10 18"><path d="M8.5 1.5L1.5 9l7 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            <span class="wa-av" id="hero-av">SM</span>
-            <div class="wa-who"><b id="hero-name">Sarah Mitchell</b><small id="hero-status">via your website</small></div>
-            <span class="wa-acts"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="13" height="12" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M15 10.5l6-3.5v10l-6-3.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><svg viewBox="0 0 24 24"><path d="M6.6 3.5l2.6.3 1.3 4-1.9 1.6a12 12 0 0 0 6 6l1.6-1.9 4 1.3.3 2.6c0 1.3-1.2 2.4-2.5 2.2A16.5 16.5 0 0 1 4.3 6c-.2-1.3.9-2.5 2.3-2.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span>
-          </div>
-          <div class="wa-body">
-                        <div class="wa-chat" id="hero-chat"></div>
-          </div>
-          <div class="wa-input"><span class="wa-field">Message</span><span class="wa-mic"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" fill="#fff"/><path d="M6 11a6 6 0 0 0 12 0M12 17v3" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg></span></div>
-        </div>
-        <div class="float" id="hero-float" aria-hidden="true"></div>
-      </div>
+      <a href="#plans">Plans</a>
+    </nav>
+    <div class="top-cta">
+      <a class="top-in-link" href="https://trades.getfixfy.com/entrar">Sign in</a>
+      <a class="btn btn-coral btn-sm" href="#book">Book a demo</a>
     </div>
   </div>
 </header>
 
-<!-- ================= 2. PROBLEM (Attention → Interest) ================= -->
-<section class="sec sec--paper" id="problem">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2 class="h2">You're up a ladder. Your next job is in your pocket, <span class="hl">going cold.</span></h2>
-      <p class="lead">The customer who messages at 9pm books whoever answers first. Then your evenings go on quotes, invoices and chasing money you already earned.</p>
+<main id="main">
+
+<!-- HERO: o Harvey em pessoa e o celular com a conversa acontecendo -->
+<section class="hero" aria-labelledby="hero-h">
+  <div class="wrap hero-in">
+    <div class="hero-copy">
+      <p class="tag"><span class="tag-dot" aria-hidden="true"></span>Job management app <b>+</b> AI office admin</p>
+      <h1 id="hero-h" class="h1">More work.<br/><span class="hl">Less admin.</span></h1>
+      <p class="lede">Jobs, quotes, diary and invoices in one app. With Harvey, an AI office admin, running it on autopilot.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-coral" href="#book">Book a free demo <span class="arr" aria-hidden="true">→</span></a>
+        <a class="btn btn-ghost" href="#plans">See plans</a>
+      </div>
+      <ul class="mods" aria-label="What's in the app">
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Diary</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3l7 7-9 9H5v-7z"/><path d="M12 5l7 7"/></svg>Jobs</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h5"/></svg>Quotes</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></svg>Invoices</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><circle cx="17" cy="9" r="2.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M15 14.5a5 5 0 0 1 6.5 5"/></svg>Team</li>
+        <li class="mods-hv"><img src="/for-trades/cast/h-acena.webp" alt="" width="22" height="22"/>Harvey</li>
+      </ul>
     </div>
-    <div class="pain-grid">
-      <article class="pain">
-        <div class="pain-num">£<span class="countup" data-to="5901" data-sep="1">0</span></div>
-        <h3 class="h3">in unpaid invoices</h3>
-        <p>The average UK trade is owed £5,901 for work already done. Job finished, money still out.</p>
-      </article>
-      <article class="pain">
-        <div class="pain-num"><span class="countup" data-to="277">0</span><span class="pain-unit">hours</span></div>
-        <h3 class="h3">a year on admin</h3>
-        <p>Quoting, invoicing and chasing payments take 5h20 a week. That is almost seven full working weeks a year.</p>
-      </article>
-      <article class="pain">
-        <div class="pain-num"><span class="countup" data-to="68">0</span>%</div>
-        <h3 class="h3">chasing late payments</h3>
-        <p>More than two in three trades are chasing overdue payments. Almost a quarter are chasing four or more at once.</p>
-      </article>
+
+    <div class="hero-stage" id="watch">
+      <figure class="lap" aria-label="The Fixfy for Trades dashboard on a laptop">
+        <div class="lap-screen">
+          <img src="/for-trades/screens/web-home.webp" alt="The real Fixfy for Trades dashboard: today Harvey handled 9 chats, 3 calls, 2 quotes and 4 bookings, with today's jobs and what needs the owner" width="1600" height="1000" fetchpriority="high"/>
+        </div>
+        <div class="lap-base" aria-hidden="true"></div>
+      </figure>
+      <figure class="iph iph-hero" style="--sb:#fff" aria-label="Harvey booking a customer on WhatsApp, in the phone app">
+        <div class="iph-screen">
+          <div class="iph-bar" aria-hidden="true"><b>9:41</b><svg viewBox="0 0 64 14"><rect x="0" y="9" width="3" height="4" rx="1"/><rect x="5" y="6" width="3" height="7" rx="1"/><rect x="10" y="3" width="3" height="10" rx="1"/><rect x="15" y="0" width="3" height="13" rx="1"/><path d="M31 4.2a9 9 0 0 1 12 0l-1.6 1.7a6.6 6.6 0 0 0-8.8 0zM33.6 7a5.2 5.2 0 0 1 6.8 0l-1.6 1.7a2.8 2.8 0 0 0-3.6 0zM37 13l-1.9-2a2.6 2.6 0 0 1 3.8 0z"/><rect x="47" y="1.5" width="14" height="10" rx="3" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".5"/><rect x="48.8" y="3.3" width="10.4" height="6.4" rx="1.6"/><rect x="62" y="5" width="1.6" height="3.4" rx=".8" opacity=".5"/></svg></div>
+          <img src="/for-trades/screens/app-chat.webp" alt="Harvey on WhatsApp: here's your quote for £95 incl. VAT, just reply YES and I'll book you in. Sarah says yes and is booked for Thursday at 9am." width="600" height="1305" fetchpriority="high"/>
+        </div>
+      </figure>
+      <img class="hero-harvey" src="/for-trades/cast/h-acena.webp" alt="Harvey, the Fixfy for Trades mascot, waving" width="720" height="722" fetchpriority="high"/>
+      <p class="bubble bubble-hero" aria-hidden="true">Hi, I'm Harvey! <span>I run the office.</span></p>
     </div>
-    <p class="src">Sources: <a href="https://www.installeronline.co.uk/news/93-of-uk-tradespeople-say-running-their-business-is-stressing-them-out-new-national-report-finds/" target="_blank" rel="noopener">NOW Report 2026</a> · <a href="https://professionalbuildersmerchant.co.uk/news/direct-line-research-reveals-concerning-extent-of-late-payments-to-uk-tradespeople/" target="_blank" rel="noopener">Direct Line 2026</a></p>
+  </div>
+
+  <div class="channels" aria-label="Harvey answers on every channel">
+    <div class="channels-track">
+      <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/></svg>WhatsApp</span>
+      <span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 2.5 15.3 0 18M12 3c-2.5 2.7-2.5 15.3 0 18"/></svg>Your website</span>
+      <span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>Email</span>
+      <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Google profile</span>
+      <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>Missed calls</span>
+      <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Lead sites</span>
+    </div>
   </div>
 </section>
 
-<!-- ================= 3. WHAT YOU GET (Interest) ================= -->
-<section class="sec" id="included">
+<!-- DOR: o Dave na escada com o celular tocando -->
+<section class="pain" aria-labelledby="pain-h">
+  <div class="wrap pain-in">
+    <figure class="pain-art reveal">
+      <img src="/for-trades/cast/d-escada.webp" alt="Dave the plumber up a ladder, checking his phone" width="370" height="720" loading="lazy"/>
+      <span class="ping" aria-hidden="true"><b>3</b> new enquiries</span>
+    </figure>
+    <div class="pain-copy">
+      <h2 id="pain-h" class="h2 reveal">You're up a ladder.<br/><span class="hl-coral">Your next job is going cold.</span></h2>
+      <p class="sub reveal">The customer who messages at 9pm books whoever answers first.</p>
+      <ul class="stats">
+        <li class="stat reveal"><b data-count="5901" data-prefix="£" data-sep="1">£5,901</b><span>owed to the average UK trade for work already done</span></li>
+        <li class="stat reveal"><b>5h20</b><span>a week lost to quotes, invoices and chasing</span></li>
+        <li class="stat reveal"><b>2 in 3</b><span>trades chasing late payments right now</span></li>
+      </ul>
+      <p class="src">Sources: NOW Report 2026 · Direct Line 2026</p>
+    </div>
+  </div>
+</section>
+
+<!-- O APP: sistema de gestao inteiro, com o Harvey dentro -->
+<section class="system" id="app" aria-labelledby="app-h">
   <div class="wrap">
-    <div class="sec-head sec-head--center">
-      <span class="eyebrow">What you get</span>
-      <h2 class="h2">An office that <span class="hl">never clocks off.</span></h2>
-      <p class="lead">Harvey runs every step after the enquiry. You do the job. You see all of it in one simple app on your phone.</p>
+    <div class="system-head">
+      <h2 id="app-h" class="h2 reveal">One app.<br/><span class="hl">The whole business.</span></h2>
+      <p class="sub reveal">On your laptop and in every van. Harvey works inside it.</p>
     </div>
 
-    <div class="wf wf--first">
-      <div class="wf-head">
-        <span class="prod-tag prod-tag--dark">Your AI office assistant</span>
-        <h3 class="h3">From first message to money in the bank.</h3>
-        <p>Every step runs on its own. Harvey only asks you when it matters.</p>
+    <div class="system-art reveal">
+      <div class="win">
+        <div class="win-tabs" role="tablist" aria-label="Screens from the app">
+          <button type="button" role="tab" id="tab-schedule" aria-controls="win-panel" aria-selected="true" data-i="0">Schedule</button>
+          <button type="button" role="tab" id="tab-inbox" aria-controls="win-panel" aria-selected="false" tabindex="-1" data-i="1">Inbox</button>
+          <button type="button" role="tab" id="tab-quotes" aria-controls="win-panel" aria-selected="false" tabindex="-1" data-i="2">Quotes</button>
+          <button type="button" role="tab" id="tab-jobs" aria-controls="win-panel" aria-selected="false" tabindex="-1" data-i="3">Jobs</button>
+        </div>
+        <div class="win-frame">
+          <div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>trades.getfixfy.com</span></div>
+          <div class="win-screen" id="win-panel" role="tabpanel" aria-labelledby="tab-schedule" tabindex="0">
+            <img class="on" src="/for-trades/screens/web-schedule.webp" alt="The team schedule for the week, every job by day and time" width="1600" height="1000" loading="lazy"/>
+            <img src="/for-trades/screens/web-inbox.webp" alt="The shared inbox: every WhatsApp chat, with Harvey replying and the job, quote and invoice beside it" width="1600" height="1000" loading="lazy" aria-hidden="true"/>
+            <img src="/for-trades/screens/web-quotes.webp" alt="Quotes on a board: draft, sent, accepted, with £4,910 waiting" width="1600" height="1000" loading="lazy" aria-hidden="true"/>
+            <img src="/for-trades/screens/web-jobs.webp" alt="Every job in one list with status, engineer and amount" width="1600" height="1000" loading="lazy" aria-hidden="true"/>
+          </div>
+        </div>
       </div>
-      <ol class="wf-steps">
-        <li><span class="wf-ic">🌐</span><b>Website</b><small>Customer finds you and sends an enquiry.</small></li>
-        <li><span class="wf-ic">💬</span><b>Customer</b><small>Harvey replies, asks the right questions and books.</small></li>
-        <li><span class="wf-ic">📄</span><b>Quote</b><small>Built from your prices. Big jobs come to you first.</small></li>
-        <li><span class="wf-ic">£</span><b>Invoice</b><small>Sent when the job is done. Chased until paid.</small></li>
-        <li><span class="wf-ic">🏦</span><b>Bank reconciliation</b><small>Payments matched to invoices in your accounts.</small></li>
-        <li><span class="wf-ic">★</span><b>Reviews</b><small>Happy customers asked for a Google review.</small></li>
+      <div class="duo">
+        <figure class="iph iph-owner" style="--sb:#f7f7fb">
+          <div class="iph-screen">
+            <div class="iph-bar" aria-hidden="true"><b>9:41</b><svg viewBox="0 0 64 14"><rect x="0" y="9" width="3" height="4" rx="1"/><rect x="5" y="6" width="3" height="7" rx="1"/><rect x="10" y="3" width="3" height="10" rx="1"/><rect x="15" y="0" width="3" height="13" rx="1"/><path d="M31 4.2a9 9 0 0 1 12 0l-1.6 1.7a6.6 6.6 0 0 0-8.8 0zM33.6 7a5.2 5.2 0 0 1 6.8 0l-1.6 1.7a2.8 2.8 0 0 0-3.6 0zM37 13l-1.9-2a2.6 2.6 0 0 1 3.8 0z"/><rect x="47" y="1.5" width="14" height="10" rx="3" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".5"/><rect x="48.8" y="3.3" width="10.4" height="6.4" rx="1.6"/><rect x="62" y="5" width="1.6" height="3.4" rx=".8" opacity=".5"/></svg></div>
+            <img src="/for-trades/screens/app-home.webp" alt="The owner's phone app: Talk to Harvey, jobs today, money to collect and what needs your yes" width="600" height="1305" loading="lazy"/>
+          </div>
+          <figcaption>Owner</figcaption>
+        </figure>
+        <figure class="iph iph-eng" style="--sb:#f7f7fb">
+          <div class="iph-screen">
+            <div class="iph-bar" aria-hidden="true"><b>9:41</b><svg viewBox="0 0 64 14"><rect x="0" y="9" width="3" height="4" rx="1"/><rect x="5" y="6" width="3" height="7" rx="1"/><rect x="10" y="3" width="3" height="10" rx="1"/><rect x="15" y="0" width="3" height="13" rx="1"/><path d="M31 4.2a9 9 0 0 1 12 0l-1.6 1.7a6.6 6.6 0 0 0-8.8 0zM33.6 7a5.2 5.2 0 0 1 6.8 0l-1.6 1.7a2.8 2.8 0 0 0-3.6 0zM37 13l-1.9-2a2.6 2.6 0 0 1 3.8 0z"/><rect x="47" y="1.5" width="14" height="10" rx="3" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".5"/><rect x="48.8" y="3.3" width="10.4" height="6.4" rx="1.6"/><rect x="62" y="5" width="1.6" height="3.4" rx=".8" opacity=".5"/></svg></div>
+            <img src="/for-trades/screens/app-engineer.webp" alt="The engineer's phone app: today's job with directions, call and continue job" width="600" height="1305" loading="lazy"/>
+          </div>
+          <figcaption>Engineer</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <ul class="mods-grid">
+      <li class="reveal"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><b>Diary and jobs</b><span>Day and week, whole team</span></li>
+      <li class="reveal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h5"/></svg><b>Quotes and invoices</b><span>From your own price list</span></li>
+      <li class="reveal"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></svg><b>Card payments</b><span>Pay links on every invoice</span></li>
+      <li class="reveal"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><circle cx="17" cy="9" r="2.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M15 14.5a5 5 0 0 1 6.5 5"/></svg><b>Team app</b><span>Owner, office, engineer, sub</span></li>
+      <li class="reveal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><b>UK ready</b><span>VAT, CIS and certificates</span></li>
+      <li class="reveal mods-grid-hv"><img src="/for-trades/cast/h-pisca.webp" alt="" width="44" height="44" loading="lazy"/><b>Harvey included</b><span>Your AI office admin, every plan</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ROTA DO JOB: a van passa por cada etapa enquanto a pagina rola -->
+<section class="route" id="how" aria-labelledby="how-h">
+  <div class="route-pin">
+    <div class="wrap route-head">
+      <h2 id="how-h" class="h2">Harvey runs the office.<br/><span class="hl-coral">You do the job.</span></h2>
+      <p class="route-hint" aria-hidden="true">One job, start to paid <span>→</span></p>
+    </div>
+    <div class="route-view">
+      <div class="route-road" aria-hidden="true"></div>
+      <ol class="route-track">
+        <li class="stop">
+          <time>Mon 21:47</time>
+          <img src="/for-trades/cast/c-digita.webp" alt="" width="374" height="720" loading="lazy"/>
+          <h3>Sarah messages</h3>
+          <p>Leaking tap. WhatsApp.</p>
+        </li>
+        <li class="stop stop-harvey">
+          <time>Mon 21:47</time>
+          <img src="/for-trades/cast/h-digita.webp" alt="" width="519" height="720" loading="lazy"/>
+          <h3>I reply in seconds</h3>
+          <p>Right questions. Your tone.</p>
+        </li>
+        <li class="stop">
+          <time>Mon 21:48</time>
+          <div class="mini-quote" aria-hidden="true"><b>Quote</b><span>Leak repair</span><strong>£95</strong><em>YES on WhatsApp</em></div>
+          <h3>Quoted in seconds</h3>
+          <p>From your prices.</p>
+        </li>
+        <li class="stop">
+          <time>Thu 09:00</time>
+          <img src="/for-trades/cast/o-agenda.webp" alt="" width="400" height="298" loading="lazy"/>
+          <h3>In your diary</h3>
+          <p>Team gets it on the app.</p>
+        </li>
+        <li class="stop">
+          <time>Thu 10:30</time>
+          <img src="/for-trades/cast/d-joinha.webp" alt="" width="476" height="720" loading="lazy"/>
+          <h3>You do the job</h3>
+          <p>That's it. That's your bit.</p>
+        </li>
+        <li class="stop">
+          <time>Thu 10:31</time>
+          <img src="/for-trades/cast/o-moedas.webp" alt="" width="400" height="303" loading="lazy"/>
+          <h3>Invoice paid</h3>
+          <p>Chased until it's in.</p>
+        </li>
+        <li class="stop">
+          <time>Fri 18:00</time>
+          <img src="/for-trades/cast/o-estrelas.webp" alt="" width="400" height="157" loading="lazy"/>
+          <h3>5-star review</h3>
+          <p>Asked for. Every job.</p>
+        </li>
       </ol>
-      <p class="wf-loop">↻ More reviews lift you on Google. More customers find you. The loop starts again.</p>
-    </div>
-
-    <div class="bonus-head" data-promo>
-      <span class="bonus-tag">Black Friday bonus</span>
-      <b>Plus a website and Google profile. Free.</b>
-      <small>Worth £559. Join by Sunday 30 November, 6pm.</small>
-    </div>
-    <div class="prod-grid prod-grid--after">
-      <article class="prod">
-        <span class="prod-tag"><span data-promo>Bonus · </span>Website</span>
-        <h3 class="h3">A website built to sell</h3>
-        <p>Fast, mobile first and made for local search, so people near you find you first. Every enquiry lands with Harvey.</p>
-        <div class="serp" aria-hidden="true">
-          <div class="serp-q"><span class="serp-g">G</span>boiler repair clapham</div>
-          <div class="serp-r">
-            <small>yourbusiness.co.uk</small>
-            <b>Boiler Repair in Clapham · Same Week Visits</b>
-            <span>Gas Safe engineer covering SW London. Get a quote on WhatsApp in minutes.</span>
-          </div>
-          <ul class="serp-chips"><li>Mobile first</li><li>Local SEO</li><li>Hosted for you</li></ul>
-        </div>
-      </article>
-
-      <article class="prod">
-        <span class="prod-tag"><span data-promo>Bonus · </span>Google</span>
-        <h3 class="h3">Your Google profile, done properly</h3>
-        <p>Set up and looked after, so locals find you on Maps and message you direct. No lead fees.</p>
-        <div class="gbp" aria-hidden="true">
-          <div class="gbp-map"><i></i></div>
-          <div class="gbp-body">
-            <b>Your Business Plumbing &amp; Heating</b>
-            <span class="gbp-stars">★★★★★ <small>Google reviews</small></span>
-            <small>Plumber · Clapham · Open now</small>
-            <div class="gbp-btns"><span>Call</span><span>Website</span><span>WhatsApp</span></div>
-          </div>
-        </div>
-        <small class="how-note">Example layout. Your profile shows your own reviews.</small>
-      </article>
-    </div>
-
-    <div class="integrations" id="integrations">
-      <div class="int-copy">
-        <h3 class="h2 int-h">No need to switch. It works inside the tools you already use.</h3>
-        <p class="lead">Customers, quotes, jobs and invoices land where they always have. Nothing typed twice.</p>
-      </div>
-      <ul class="int-grid">
-        <li class="int"><img src="/for-trades/logos/getjobber.png" alt="" width="40" height="40" loading="lazy"/><span>Jobber</span></li>
-        <li class="int"><img src="/for-trades/logos/servicem8.png" alt="" width="40" height="40" loading="lazy"/><span>ServiceM8</span></li>
-        <li class="int"><img src="/for-trades/logos/xero.png" alt="" width="40" height="40" loading="lazy"/><span>Xero</span></li>
-        <li class="int"><img src="/for-trades/logos/stripe.png" alt="" width="40" height="40" loading="lazy"/><span>Stripe</span></li>
-        <li class="int"><span class="int-wa" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.6a9.3 9.3 0 0 0-8 14.1L2.7 21.4l4.8-1.3A9.3 9.3 0 1 0 12 2.6z" fill="#fff"/><path d="M8.6 7.4c.2-.4.4-.4.6-.4h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .6l-.4.6-.5.5c-.1.2-.2.3 0 .6.2.3.8 1.3 1.8 2.1 1.2 1 2.2 1.4 2.5 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.8.9c.3.1.4.2.5.3.1.2.1.8-.2 1.6-.3.7-1.6 1.5-2.2 1.5-.6.1-1.3.2-4.1-.9-3.4-1.4-5.5-4.9-5.7-5.1-.2-.2-1.3-1.8-1.3-3.4s.8-2.4 1.2-2.6z" fill="#25D366"/></svg></span><span>WhatsApp</span></li>
-        <li class="int int--ask"><a href="#book">Using something else? <b>Ask us →</b></a></li>
-      </ul>
-      <p class="src int-note">Logos belong to their owners and are shown to name the software we connect to.</p>
+      <img class="route-van" src="/for-trades/cast/o-van.webp" alt="" width="400" height="210" aria-hidden="true"/>
     </div>
   </div>
 </section>
 
-<!-- ================= 4. HOW HARVEY WORKS (Interest) ================= -->
-<section class="sec" id="how">
-  <div class="wrap">
-    <div class="sec-head sec-head--center">
-      <span class="eyebrow">How Harvey works</span>
-      <h2 class="h2">Trained on your business. <span class="hl">Not the internet.</span></h2>
-      <p class="lead">Harvey isn't a chatbot guessing answers. He works from a knowledge base we build with you: your prices, your services, your areas and the way you talk to customers. If he doesn't know, he asks you.</p>
+<!-- VOCE MANDA: o Harvey pergunta antes do que importa -->
+<section class="boss" aria-labelledby="boss-h">
+  <div class="wrap boss-in">
+    <div class="boss-copy">
+      <h2 id="boss-h" class="h2 reveal">Big calls<br/><span class="hl">come to you.</span></h2>
+      <p class="sub reveal">Harvey works from your prices and your rules. Anything that matters lands on your phone as a YES or NO.</p>
+      <ul class="chips reveal">
+        <li>Your prices</li><li>Your areas</li><li>Your hours</li><li>Your YES</li>
+      </ul>
     </div>
-
-    <div class="hub">
-      <div class="hub-head">
-        <h3 class="h3">Wherever the lead comes from, Harvey answers.</h3>
-        <p>Website, WhatsApp, email, a missed call or a lead site. Every enquiry gets a reply on the channel the customer used, in their own language.</p>
+    <div class="boss-art reveal">
+      <img class="boss-harvey" src="/for-trades/cast/h-telefone.webp" alt="Harvey on the phone" width="567" height="720" loading="lazy"/>
+      <div class="push" role="img" aria-label="Example notification: Harvey asks if he should send a £340 quote for a bathroom refit, with YES and NO buttons">
+        <div class="push-top" aria-hidden="true"><span class="push-ic">F</span><b>Fixfy for Trades</b><small>now</small></div>
+        <p aria-hidden="true">Quote ready for Tom: new bathroom tap and valve, <b>£340</b>. Send it?</p>
+        <div class="push-b" aria-hidden="true"><span class="yes">YES</span><span class="no">NO</span></div>
       </div>
-      <div class="hub-map">
-        <ul class="hub-in">
-          <li><span class="hub-ic">🌐</span><b>Website form</b></li>
-          <li><span class="hub-ic hub-ic--wa">✆</span><b>WhatsApp</b></li>
-          <li><span class="hub-ic">✉</span><b>Email</b></li>
-          <li><span class="hub-ic">G</span><b>Google profile</b></li>
-          <li><span class="hub-ic">☎</span><b>Missed call</b></li>
-          <li><span class="hub-ic">⇣</span><b>Lead sites</b><small>any lead in your inbox</small></li>
+    </div>
+  </div>
+</section>
+
+<!-- FERRAMENTAS: trabalha dentro do que o trade ja usa -->
+<section class="tools" aria-labelledby="tools-h">
+  <div class="wrap tools-in">
+    <h2 id="tools-h" class="h2 reveal">Already on Jobber<br/>or ServiceM8?</h2>
+    <p class="sub reveal">Keep it. Harvey plugs straight in. Xero, Stripe and WhatsApp too.</p>
+    <ul class="logos reveal">
+      <li><img src="/for-trades/logos/getjobber.png" alt="" width="56" height="56" loading="lazy"/><span>Jobber</span></li>
+      <li><img src="/for-trades/logos/servicem8.png" alt="" width="56" height="56" loading="lazy"/><span>ServiceM8</span></li>
+      <li><img src="/for-trades/logos/xero.png" alt="" width="56" height="56" loading="lazy"/><span>Xero</span></li>
+      <li><img src="/for-trades/logos/stripe.png" alt="" width="56" height="56" loading="lazy"/><span>Stripe</span></li>
+      <li><span class="wa-logo" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/><path d="M9 8.5c0 3.6 2.9 6.5 6.5 6.5l1-1.6-2-1-1 .9a4.6 4.6 0 0 1-2.3-2.3l.9-1-1-2z" class="wa-in"/></svg></span><span>WhatsApp</span></li>
+    </ul>
+    <p class="fine">Logos belong to their owners and name the software we connect to.</p>
+  </div>
+</section>
+
+<!-- PLANOS: Solo e Team lado a lado, com VAT dentro (Office volta quando as ligacoes forem aprovadas) -->
+<section class="plans" id="plans" aria-labelledby="plans-h">
+  <div class="wrap">
+    <div class="plans-head">
+      <h2 id="plans-h" class="h2 reveal">Pick your plan.</h2>
+      <p class="sub reveal">VAT included. Monthly. Cancel any time.</p>
+      <img class="plans-harvey" src="/for-trades/cast/h-aponta-baixo.webp" alt="" width="653" height="720" loading="lazy"/>
+    </div>
+    <ul class="plan-grid">
+      <li class="plan reveal">
+        <h3>Solo</h3>
+        <p class="price"><b>£49</b><span>/month</span></p>
+        <ul class="feat">
+          <li class="feat-app"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>Full app + Harvey</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Just you</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z"/></svg>100 chats a month</li>
         </ul>
-        <div class="hub-core">
-          <div class="hub-orb"><span>H</span></div>
-          <b>Harvey</b>
-          <small>Same answers, 24/7, in any language</small>
-        </div>
-        <div class="hub-out">
-          <div class="mail">
-            <div class="mail-top"><span class="hub-tag">Email reply</span><small>2 min</small></div>
-            <div class="mail-meta"><b>Re: Boiler not firing up</b><small>To: James Carter</small></div>
-            <p>Hi James, sorry to hear that. We can come out Thursday morning. Call-out is £60 for the first hour. Shall I book you in?</p>
-          </div>
-          <div class="mail mail--wa">
-            <div class="mail-top"><span class="hub-tag hub-tag--wa">Missed call → WhatsApp</span><small>1 min</small></div>
-            <p class="wa-b">Sorry I missed your call, I'm on a job. What do you need doing?</p>
-          </div>
-        </div>
-      </div>
-    </div>
-
+        <a class="btn btn-line" href="#book">Book a demo</a>
+      </li>
+      <li class="plan plan-destaque reveal">
+        <h3>Team</h3>
+        <p class="price"><b>£99</b><span>/month</span></p>
+        <ul class="feat">
+          <li class="feat-app"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>Full app + Harvey</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><circle cx="17" cy="9" r="2.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M15 14.5a5 5 0 0 1 6.5 5"/></svg>Up to 5 people</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z"/></svg>250 chats a month</li>
+        </ul>
+        <a class="btn btn-coral" href="#book">Book a demo</a>
+      </li>
+    </ul>
+    <p class="fine plans-fine">Every plan: the full app and Harvey. Jobs, diary, quotes, invoices, team app, WhatsApp and reviews. A chat is one customer in 24 hours.</p>
   </div>
 </section>
 
-<!-- ================= 5. PROOF (Desire) ================= -->
-<section class="sec sec--navy" id="proof">
-  <div class="wrap proof-grid">
-    <div class="proof-copy">
-      <h2 class="h2 h2--dark h2--3l"><span>This isn't a lab demo.</span> <span>It's the system</span> <span>that runs Fixfy.</span></h2>
-      <p class="lead lead--dark">Fixfy is a London property maintenance company. We built Harvey and the office behind him to run our own jobs: enquiries, quotes, payments, reports and reviews. Now your business gets the same system.</p>
-    </div>
-    <div class="proof-nums">
-      <div class="pn pn--big pn--solo">
-        <span class="pn-tag">Revenue run on it</span>
-        <div class="pn-n"><span class="pn-cur">£</span><span class="countup" data-to="843" data-dark="1">0</span><span class="pn-unit">k</span></div>
-      </div>
+<!-- ORIGEM: feito dentro de uma operacao de verdade -->
+<section class="origin" aria-labelledby="origin-h">
+  <div class="wrap origin-in reveal">
+    <img src="/for-trades/cast/h-pisca.webp" alt="" width="617" height="720" loading="lazy"/>
+    <div>
+      <h2 id="origin-h" class="h3">Built on real jobs.</h2>
+      <p>We ran trade jobs across London for two and a half years. Harvey is the office we built to keep up.</p>
     </div>
   </div>
 </section>
 
-<!-- ================= 5b. REVIEWS (Desire) ================= -->
-<section class="sec" id="reviews">
-  <div class="wrap">
-    <div class="sec-head sec-head--center">
-      <span class="eyebrow">From our partners</span>
-      <h2 class="h2">Trades who already work <span class="hl">with Harvey.</span></h2>
-      <p class="rv-avg"><span class="stars" style="--r:4.9" aria-label="Rated 4.9 out of 5">★★★★★</span><b>4.9</b> average<span class="rv-avg-x"> from 8 partner reviews</span><span class="rv-avg-s"> · 8 reviews</span></p>
-    </div>
-  </div>
-  <div class="rv-wall">
-      <div class="rv-row rv-row--a"><div class="rv-track"><figure class="rv-card"><blockquote>“While I’m under a sink, Harvey handles the first customer messages and collects the job details. I can pick things up when I’m ready.”</blockquote><figcaption><img src="/for-trades/partners/01-plumber.jpg" alt="" width="44" height="44" loading="lazy"/><span><b>Mark Bennett</b><small>Plumber · London</small></span></figcaption></figure><figure class="rv-card"><blockquote>“Harvey keeps enquiries moving while I’m on site. I finish the job knowing which customers need a quote or a callback.”</blockquote><figcaption><img src="/for-trades/partners/02-electrician.jpg" alt="" width="44" height="44" loading="lazy"/><span><b>Daniel Brooks</b><small>Electrician · London</small></span></figcaption></figure><figure class="rv-card"><blockquote>“Harvey helps keep quotes, deposit requests and invoices moving. There’s less paperwork waiting for me when I get home.”</blockquote><figcaption><img src="/for-trades/partners/03-builder.jpg" alt="" width="44" height="44" loading="lazy"/><span><b>Paul Henderson</b><small>Builder · London</small></span></figcaption></figure><figure class="rv-card"><blockquote>“Customers message at all hours. Harvey handles routine questions on WhatsApp, so every reply doesn’t have to come from me.”</blockquote><figcaption><img src="/for-trades/partners/04-handyman.jpg" alt="" width="44" height="44" loading="lazy"/><span><b>Adam Shah</b><small>Handyman · London</small></span></figcaption></figure><figure class="rv-card" aria-hidden="true"><blockquote>“While I’m under a sink, Harvey handles the first customer messages and collects the job details. I can pick things up when I’m ready.”</blockquote><figcaption><img src="/for-trades/partners/01-plumber.jpg" alt="" width="44" height="44" loading="lazy"/><span><b>Mark Bennett</b><small>Plumber · London</small></span></figcaption></figure><figure class="rv-card" aria-hidden="true"><blockquote>“Harvey keeps enquiries moving while I’m on site. I finish the job knowing which customers need a quote or a callback.”</blockquote><figcaption><img src="/for-trades/partners/02-electrician.jpg" alt="" width="44" height="44" loading="lazy"/><span><b>Daniel Brooks</b><small>Electrician · London</small></span></figcaption></figure><figure class="rv-card" aria-hidden="true"><blockquote>“Harvey helps keep quotes, deposit requests and invoices moving. There’s less paperwork waiting for me when I get home.”</blockquote><figcaption><img src="/for-trades/partners/03-builder.jpg" alt="" width="44" height="44" loading="lazy"/><span><b>Paul Henderson</b><small>Builder · London</small></span></figcaption></figure><figure class="rv-card" aria-hidden="true"><blockquote>“Customers message at all hours. Harvey handles routine questions on WhatsApp, so every reply doesn’t have to come from me.”</blockquote><figcaption><img src="/for-trades/partners/04-handyman.jpg" alt="" width="44" height="44" loading="lazy"/><span><b>Adam Shah</b><small>Handyman · London</small></span></figcaption></figure></div></div>
-      <div class="rv-row rv-row--b"><div class="rv-track"><figure class="rv-card"><blockquote>“I used to spend my evenings remembering who needed a follow-up. Harvey takes care of the routine reminders.”</blockquote><figcaption><img src="/for-trades/partners/05-decorator.jpg" alt="" width="44" height="44" loading="lazy"/><span><b>Sophie Turner</b><small>Decorator · London</small></span></figcaption></figure><figure class="rv-card"><blockquote>“I can’t stop halfway through a roof to answer messages. Harvey collects the enquiry details so I can follow up properly afterwards.”</blockquote><figcaption><img src="/for-trades/partners/06-roofer.jpg" alt="" width="44" height="44" loading="lazy"/><span><b>Graham Ellis</b><small>Roofer · London</small></span></figcaption></figure><figure class="rv-card"><blockquote>“Harvey sends payment reminders, so I’m not trying to remember which invoices need chasing after a full day of call-outs.”</blockquote><figcaption><img src="/for-trades/partners/07-heating-engineer.jpg" alt="" width="44" height="44" loading="lazy"/><span><b>Marcus Clarke</b><small>Heating engineer · London</small></span></figcaption></figure><figure class="rv-card"><blockquote>“After a job, Harvey sends the review request. It’s a small task, but it’s one I used to forget when the next job started.”</blockquote><figcaption><img src="/for-trades/partners/08-carpenter.jpg" alt="" width="44" height="44" loading="lazy"/><span><b>David Chen</b><small>Carpenter · London</small></span></figcaption></figure><figure class="rv-card" aria-hidden="true"><blockquote>“I used to spend my evenings remembering who needed a follow-up. Harvey takes care of the routine reminders.”</blockquote><figcaption><img src="/for-trades/partners/05-decorator.jpg" alt="" width="44" height="44" loading="lazy"/><span><b>Sophie Turner</b><small>Decorator · London</small></span></figcaption></figure><figure class="rv-card" aria-hidden="true"><blockquote>“I can’t stop halfway through a roof to answer messages. Harvey collects the enquiry details so I can follow up properly afterwards.”</blockquote><figcaption><img src="/for-trades/partners/06-roofer.jpg" alt="" width="44" height="44" loading="lazy"/><span><b>Graham Ellis</b><small>Roofer · London</small></span></figcaption></figure><figure class="rv-card" aria-hidden="true"><blockquote>“Harvey sends payment reminders, so I’m not trying to remember which invoices need chasing after a full day of call-outs.”</blockquote><figcaption><img src="/for-trades/partners/07-heating-engineer.jpg" alt="" width="44" height="44" loading="lazy"/><span><b>Marcus Clarke</b><small>Heating engineer · London</small></span></figcaption></figure><figure class="rv-card" aria-hidden="true"><blockquote>“After a job, Harvey sends the review request. It’s a small task, but it’s one I used to forget when the next job started.”</blockquote><figcaption><img src="/for-trades/partners/08-carpenter.jpg" alt="" width="44" height="44" loading="lazy"/><span><b>David Chen</b><small>Carpenter · London</small></span></figcaption></figure></div></div>
-  </div>
-</section>
-
-<!-- ================= 6. OFFER (Action) ================= -->
-<section class="sec sec--paper" id="price">
-  <div class="wrap price-solo">
-    <div class="sec-head sec-head--center">
-      <span class="eyebrow" data-promo>Black Friday · ends Sunday 30 November, 6pm</span>
-      <h2 class="h2">One job pays for the month.</h2>
-      <p class="lead">Your AI office assistant for £197 a month. <span data-promo>Join by Sunday and the website and Google profile come free.</span></p>
-    </div>
-    <div class="plan">
-      <div class="plan-top">
-        <span class="chip chip--coral">Fixfy for Trades</span>
-        <div class="plan-price"><s class="plan-was" data-promo>£297</s><span class="cur">£</span>197<span class="per">/month</span></div>
-        <p class="plan-lock" data-promo>Join by Sunday and keep £197 for 12 months.</p>
-      </div>
-      <div class="stack">
-        <div class="stack-row"><span><b>AI office assistant</b><small>Replies, quotes, invoices and reviews</small></span><span class="stack-v"><s data-promo>£297</s>£197<small>/month</small></span></div>
-        <div class="stack-row stack-row--bonus" data-promo><span><b>Website built to sell</b><small>Fast, local SEO, built and hosted</small></span><span class="stack-free">FREE</span></div>
-        <div class="stack-row stack-row--bonus" data-promo><span><b>Google Business Profile</b><small>Set up and looked after</small></span><span class="stack-free">FREE</span></div>
-        <div class="stack-total" data-promo><span>Black Friday bonus</span><span><s>£559</s><b>£0</b></span></div>
-      </div>
-      <p class="plan-list-h">What the assistant does</p>
-      <ul class="plan-list">
-        <li>Harvey on WhatsApp and email, 24/7</li>
-        <li>Replies in your customer’s language</li>
-        <li>Missed call to WhatsApp</li>
-        <li>Quotes from your price list</li>
-        <li>Stripe deposits and pay links</li>
-        <li>Calendar, bookings and 24h reminders</li>
-        <li>Job reports with photos</li>
-        <li>Invoices and payment chasing</li>
-        <li>Bank reconciliation in your accounts</li>
-        <li>Google review requests</li>
-        <li>One simple app for everything</li>
-        <li>Set up with you on a call</li>
-      </ul>
-      <div class="plan-cd" data-promo><span>Offer ends in</span><span class="cd" data-cd>Sun 30 Nov, 6pm</span></div>
-      <a href="#book" class="btn btn-primary btn-lg btn-block">Book my free demo <span class="arr">→</span></a>
-      <small class="plan-note">20 minutes on Google Meet. No card needed.</small>
-    </div>
-  </div>
-</section>
-
-<!-- ================= 7. BOOK (Action) ================= -->
-<section class="sec sec--navy" id="book">
-  <div class="wrap book-grid">
+<!-- DEMO: agendamento em 3 passos pelo Cal -->
+<section class="book" id="book" aria-labelledby="book-h">
+  <div class="wrap book-in">
     <div class="book-copy">
-      <h2 class="h2 h2--dark">20 minutes. Watch Harvey answer a customer from your trade.</h2>
-      <p class="lead lead--dark">A video call where Harvey answers a customer live on WhatsApp, runs one of your own jobs through and we explain setup. No obligation.</p>
-      <div class="faq">
-        <details data-promo><summary>What’s in the Black Friday offer?</summary><p>Join by Sunday 30 November, 6pm. You pay £197 a month instead of £297, locked for 12 months, and we set up your website and Google profile free (worth £559).</p></details>
-        <details><summary>Do I need a new phone number?</summary><p>No. Harvey works on the WhatsApp Business number you already use.</p></details>
-        <details><summary>What if Harvey doesn't know the answer?</summary><p>He tells the customer you'll confirm, and sends the question to you. Bigger or unusual jobs always come to you to approve.</p></details>
-        <details><summary>Do I have to stop using Jobber, ServiceM8 or Xero?</summary><p>No. Harvey connects to the software you already use, so quotes, jobs and invoices keep landing there.</p></details>
-        <details><summary>Does Harvey speak other languages?</summary><p>Yes. He replies in the language your customer writes in.</p></details>
-        <details><summary>Am I tied into a contract?</summary><p>No. Monthly, cancel any time.</p></details>
-        <details><summary>Which trades is it for?</summary><p>Plumbers, electricians, heating engineers, handymen, builders, roofers, painters, cleaners and most home services.</p></details>
-      </div>
+      <img class="book-harvey" src="/for-trades/cast/h-comemora.webp" alt="Harvey celebrating" width="655" height="720" loading="lazy"/>
+      <h2 id="book-h" class="h2">Let me show you<br/>round.</h2>
+      <ul class="book-list">
+        <li>20 minutes on Google Meet</li>
+        <li>Set up on your own business</li>
+        <li>No card needed</li>
+      </ul>
     </div>
-
-    <div class="book">
-      <div class="book-top">
-        <span class="book-lbl">Pick a time that suits you</span>
-        <small>20 minutes on Google Meet. Reminders by email. No card needed.</small>
-      </div>
+    <div class="book-card">
       <div class="book-cal" id="book-cal" aria-label="Book a Fixfy for Trades demo"><div class="cal-load">Loading times…</div></div>
-      <p class="book-alt">Rather message? WhatsApp <a href="https://wa.me/442045384668?text=Hi%2C%20I%27d%20like%20a%20demo%20of%20Fixfy%20for%20Trades." target="_blank" rel="noopener">+44 20 4538 4668</a> or email <a href="mailto:hello@getfixfy.com?subject=Fixfy%20for%20Trades%20demo">hello@getfixfy.com</a></p>
     </div>
   </div>
 </section>
+
+</main>
 
 <footer class="foot">
   <div class="wrap foot-in">
-    <img src="/brand/fixfy-primary-white.png" alt="Fixfy" class="brand-logo"/>
-    <p>hello@getfixfy.com · +44 20 4538 4668</p>
+    <a class="brand" href="/for-trades" aria-label="Fixfy for Trades, home">
+      <img src="/brand/fixfy-primary-white.png" alt="Fixfy" width="92" height="28"/>
+      <span>for Trades</span>
+    </a>
+    <nav class="foot-nav" aria-label="Footer">
+      <a href="https://trades.getfixfy.com/entrar">Sign in</a>
+      <a href="https://trades.getfixfy.com/terms">Terms</a>
+      <a href="https://trades.getfixfy.com/privacy">Privacy</a>
+      <a href="mailto:hello@getfixfy.com">hello@getfixfy.com</a>
+    </nav>
     <p class="foot-legal">© 2026 Getfixfy Ltd · 124 City Road, London, England, EC1V 2NX · Company number 15406523 · VAT Registration Number: 478 1027 82</p>
   </div>
 </footer>
 
-<a href="#book" class="sticky-cta btn btn-primary">Book a free demo <span class="arr">→</span></a>
+<div class="dock" id="dock" aria-hidden="true">
+  <a class="btn btn-coral" href="#book" tabindex="-1">Book a free demo <span class="arr" aria-hidden="true">→</span></a>
+</div>
 
-<script src="/for-trades/trades.js?v=46" defer></script>
+<script src="/for-trades/trades.js?v=101" defer></script>
 <div class="bm" id="book-modal" role="dialog" aria-modal="true" aria-labelledby="bm-title" hidden>
   <div class="bm-back" data-close></div>
   <div class="bm-box">
     <div class="bm-head">
+      <img src="/for-trades/cast/h-acena.webp" alt="" width="44" height="44"/>
       <div><b id="bm-title">Book your free demo</b><small>20 minutes on Google Meet. Three quick steps.</small></div>
       <button class="bm-x" type="button" aria-label="Close" data-close><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     </div>
