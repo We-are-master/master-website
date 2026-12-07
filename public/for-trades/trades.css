@@ -229,7 +229,7 @@ h1, h2, h3, h4, p, figure { margin: 0; }
 }
 
 .feat .feat-app { color: var(--navy); }
-.plan-office .feat .feat-app { color: #fff; }
+.plan-destaque .feat .feat-app { color: #fff; }
 
 /* ---------- dor ---------- */
 .pain { padding: 96px 0 104px; }
@@ -352,15 +352,27 @@ h1, h2, h3, h4, p, figure { margin: 0; }
 /* Teste de 7 dias e o botao principal; a demo fica num link pequeno embaixo. */
 .plan-demo { display: flex; align-items: center; justify-content: center; min-height: 44px; margin-top: 6px; font-size: 15px; font-weight: 600; color: var(--slate); text-decoration: underline; text-underline-offset: 3px; }
 .plan-demo:hover { color: var(--navy); }
-.plan-office .plan-demo { color: rgba(255, 255, 255, .78); }
-.plan-office .plan-demo:hover { color: #fff; }
-.plan-office { background: var(--navy); color: #fff; border-color: var(--navy); }
-.plan-office .price span { color: rgba(255, 255, 255, .7); }
-.plan-office .feat svg { stroke: var(--sun); }
-.plan-office::before { content: 'Harvey takes calls'; position: absolute; top: -13px; right: 22px; padding: 5px 12px; border-radius: 999px; background: var(--sun); color: var(--navy); font-size: 12.5px; font-weight: 800; }
-.feat-phone { color: var(--sun); }
+.plan-destaque .plan-demo { color: rgba(255, 255, 255, .78); }
+.plan-destaque .plan-demo:hover { color: #fff; }
+.plan-destaque { background: var(--navy); color: #fff; border-color: var(--navy); }
+.plan-destaque .price span { color: rgba(255, 255, 255, .7); }
+.plan-destaque .feat svg { stroke: var(--sun); }
 .plans-fine { text-align: center; }
-@media (min-width: 860px) { .plan-grid { grid-template-columns: repeat(3, 1fr); align-items: stretch; } .plan-office { transform: translateY(-10px); } .plans-harvey { width: 170px; } }
+/* Solo e Team lado a lado, ate no celular: o preco cabe e da para comparar de uma vez */
+.plan-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; max-width: 780px; margin-inline: auto; align-items: stretch; }
+@media (min-width: 860px) { .plan-grid { gap: 18px; } .plans-harvey { width: 170px; } }
+@media (max-width: 559px) {
+  .plan { padding: 20px 14px 14px; border-radius: 20px; }
+  .plan h3 { font-size: 24px; }
+  .price { flex-direction: column; align-items: flex-start; gap: 4px; margin-top: 8px; }
+  .price b { font-size: 50px; }
+  .price span { font-size: 13px; }
+  .feat { gap: 9px; margin: 16px 0 18px; }
+  .feat li { align-items: flex-start; gap: 7px; font-size: 13.5px; line-height: 1.3; }
+  .feat svg { width: 17px; height: 17px; }
+  .plan .btn { padding-inline: 6px; font-size: 14px; white-space: nowrap; }
+  .plan-demo { min-height: 38px; font-size: 13.5px; }
+}
 
 /* ---------- origem ---------- */
 .origin { background: var(--navy-2); color: #fff; padding: 56px 0; }
