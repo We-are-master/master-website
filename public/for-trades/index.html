@@ -15,7 +15,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,500..800&family=Geist:wght@400..700&family=Geist+Mono:wght@500;600&display=swap"/>
 <link rel="preload" as="image" href="/for-trades/cast/h-acena.webp" fetchpriority="high"/>
 <script>document.documentElement.classList.add('js')</script>
-<link rel="stylesheet" href="/for-trades/trades.css?v=106"/>
+<link rel="stylesheet" href="/for-trades/trades.css?v=107"/>
 <script>
 /* Cookies (PECR): nada que rastreia roda antes do sim. A escolha é a mesma do
    site principal (localStorage cookieConsent), então quem já respondeu lá não
@@ -294,7 +294,31 @@
   </div>
 </section>
 
-<!-- PLANOS: Solo e Team lado a lado, com VAT dentro (Office volta quando as ligacoes forem aprovadas) -->
+<!-- TELEFONE: o Harvey atende, da o preco e marca (plano Office). A cena e so desenho; quem usa leitor de tela ouve o resumo -->
+<section class="fone" id="phone" aria-labelledby="fone-h">
+  <div class="wrap fone-in">
+    <div class="fone-copy">
+      <h2 id="fone-h" class="h2 reveal">Phone rings?<br/><span class="hl">I pick up.</span></h2>
+      <ul class="chips reveal">
+        <li>UK phone number</li><li>300 minutes a month</li><li><a href="#plans">Office plan</a></li>
+      </ul>
+    </div>
+    <div class="call reveal" role="img" aria-label="Example call: Priya asks how much it is to fix a leaking tap. Harvey says £95 with VAT and offers Thursday at 9. Priya says yes and the visit is booked.">
+      <div class="call-top" aria-hidden="true">
+        <span class="call-face"><img src="/for-trades/cast/h-telefone.webp" alt="" width="567" height="720" loading="lazy"/></span>
+        <p><b>Harvey</b><span>On a call with Priya</span></p>
+        <time>0:42</time>
+      </div>
+      <div class="call-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <p class="say" aria-hidden="true">How much to fix a leaking tap?</p>
+      <p class="say say-hv" aria-hidden="true">£95 with VAT. Is Thursday at 9 any good?</p>
+      <p class="say" aria-hidden="true">Perfect, thanks!</p>
+      <p class="call-ok" aria-hidden="true"><b>Booked</b><span>Thu 09:00</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- PLANOS: Solo, Team e Office, com VAT dentro. Nos 7 dias gratis a linha de telefone fica desligada (regra da API) -->
 <section class="plans" id="plans" aria-labelledby="plans-h">
   <div class="wrap">
     <div class="plans-head">
@@ -325,8 +349,20 @@
         <a class="btn btn-coral" href="https://trades.getfixfy.com/entrar?plano=team">Start 7 days free</a>
         <a class="plan-demo" href="#book">or book a demo</a>
       </li>
+      <li class="plan plan-office reveal">
+        <h3>Office</h3>
+        <p class="price"><b>£199</b><span>/month</span></p>
+        <ul class="feat">
+          <li class="feat-app"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>Full app + Harvey</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><circle cx="17" cy="9" r="2.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M15 14.5a5 5 0 0 1 6.5 5"/></svg>Up to 15 people</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z"/></svg>500 chats a month</li>
+          <li class="feat-fone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><span>Harvey on the phone <small>300 minutes a month, from day 8</small></span></li>
+        </ul>
+        <a class="btn btn-line" href="https://trades.getfixfy.com/entrar?plano=office">Start 7 days free</a>
+        <a class="plan-demo" href="#book">or book a demo</a>
+      </li>
     </ul>
-    <p class="fine plans-fine">Every plan: the full app and Harvey. Jobs, diary, quotes, invoices, team app, WhatsApp and reviews. A chat is one customer in 24 hours.</p>
+    <p class="fine plans-fine">Every plan: the full app and Harvey. Jobs, diary, quotes, invoices, team app, WhatsApp and reviews. A chat is one customer in 24 hours. Harvey's phone line starts when the free week ends.</p>
   </div>
 </section>
 

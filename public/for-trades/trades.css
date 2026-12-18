@@ -334,6 +334,31 @@ h1, h2, h3, h4, p, figure { margin: 0; }
 .wa-logo svg { width: 34px; height: 34px; fill: #fff; }
 .wa-logo .wa-in { fill: var(--wa); }
 
+/* ---------- telefone ---------- */
+.fone { position: relative; background: var(--navy); color: #fff; padding: 104px 0; overflow: hidden; }
+.fone::before { content: ''; position: absolute; right: 0; top: 0; width: 60%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(closest-side, rgba(66, 60, 220, .4), transparent); }
+.fone-in { position: relative; display: grid; gap: 44px; align-items: center; }
+.fone .chips a { margin: -10px -16px; padding: 10px 16px; border-radius: 999px; text-decoration: none; }
+.call { display: grid; gap: 10px; width: min(430px, 100%); justify-self: center; padding: 18px; border-radius: 28px; background: #fff; color: var(--navy); box-shadow: 0 40px 70px -30px rgba(0, 0, 0, .7); }
+.call-top { display: flex; align-items: center; gap: 12px; }
+.call-face { flex: none; width: 60px; height: 60px; border-radius: 50%; background: var(--sky); overflow: hidden; }
+.call-face img { width: 88px; max-width: none; margin: 2px 0 0 -14px; }
+.call-top p { flex: 1; min-width: 0; line-height: 1.25; }
+.call-top b { display: block; font-size: 17px; }
+.call-top p span { font-size: 14px; color: var(--slate); }
+.call-top time { padding: 6px 12px; border-radius: 999px; background: #E3F6EA; color: #0F7A3D; font: 600 14px/1 var(--mono); }
+.call-wave { display: flex; align-items: center; justify-content: space-between; height: 46px; margin: 2px 0 6px; }
+.call-wave i { width: 5px; height: 100%; border-radius: 3px; background: var(--coral); transform: scaleY(.2); animation: voz 1.1s ease-in-out infinite alternate; }
+.call-wave i:nth-child(3n) { transform: scaleY(.7); animation-duration: .8s; animation-delay: -.3s; }
+.call-wave i:nth-child(4n) { transform: scaleY(.45); animation-duration: 1.4s; animation-delay: -.7s; }
+.call-wave i:nth-child(5n) { transform: scaleY(.95); animation-duration: .95s; animation-delay: -.5s; }
+@keyframes voz { from { transform: scaleY(.14); } to { transform: scaleY(.95); } }
+.say { justify-self: start; max-width: 84%; padding: 10px 14px; border-radius: 18px 18px 18px 5px; background: #EEF0FA; font-size: 16px; line-height: 1.35; }
+.say-hv { justify-self: end; border-radius: 18px 18px 5px 18px; background: var(--navy); color: #fff; }
+.call-ok { display: flex; align-items: center; justify-content: space-between; margin-top: 6px; padding: 14px 16px; border-radius: 16px; background: #E3F6EA; color: #0F7A3D; font-weight: 700; }
+.call-ok b::before { content: '✓ '; }
+@media (min-width: 900px) { .fone-in { grid-template-columns: 1fr 1fr; gap: 64px; } }
+
 /* ---------- planos ---------- */
 .plans { background: var(--sky); padding: 104px 0 96px; }
 .plans-head { position: relative; text-align: center; }
@@ -345,7 +370,7 @@ h1, h2, h3, h4, p, figure { margin: 0; }
 .price { display: flex; align-items: baseline; gap: 6px; margin-top: 12px; }
 .price b { font-family: var(--display); font-variation-settings: 'wdth' 80; font-size: 64px; font-weight: 800; line-height: 1; letter-spacing: -.03em; }
 .price span { color: var(--slate); font-weight: 600; }
-.feat { display: grid; gap: 12px; margin: 22px 0 26px; flex: 1; }
+.feat { display: grid; align-content: start; gap: 12px; margin: 22px 0 26px; flex: 1; }
 .feat li { display: flex; align-items: center; gap: 10px; font-weight: 600; }
 .feat svg { width: 22px; height: 22px; flex: none; fill: none; stroke: var(--coral); stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
 .plan .btn { width: 100%; }
@@ -358,9 +383,15 @@ h1, h2, h3, h4, p, figure { margin: 0; }
 .plan-destaque .price span { color: rgba(255, 255, 255, .7); }
 .plan-destaque .feat svg { stroke: var(--sun); }
 .plans-fine { text-align: center; }
-/* Solo e Team lado a lado, ate no celular: o preco cabe e da para comparar de uma vez */
+.feat-fone small { display: block; font-size: 13.5px; font-weight: 500; color: var(--slate); }
+/* Solo e Team lado a lado, ate no celular: o preco cabe e da para comparar de uma vez. O Office vai embaixo, na largura toda */
 .plan-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; max-width: 780px; margin-inline: auto; align-items: stretch; }
-@media (min-width: 860px) { .plan-grid { gap: 18px; } .plans-harvey { width: 170px; } }
+@media (max-width: 859px) {
+  .plan-office { grid-column: 1 / -1; display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto 1fr; column-gap: 32px; }
+  .plan-office .feat { grid-column: 2; grid-row: 1 / 3; margin-top: 4px; }
+  .plan-office .btn, .plan-office .plan-demo { grid-column: 1 / -1; }
+}
+@media (min-width: 860px) { .plan-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; max-width: 1080px; } .plans-harvey { width: 170px; } }
 @media (max-width: 559px) {
   .plan { padding: 20px 14px 14px; border-radius: 20px; }
   .plan h3 { font-size: 24px; }
@@ -372,6 +403,8 @@ h1, h2, h3, h4, p, figure { margin: 0; }
   .feat svg { width: 17px; height: 17px; }
   .plan .btn { padding-inline: 6px; font-size: 14px; white-space: nowrap; }
   .plan-demo { min-height: 38px; font-size: 13.5px; }
+  .plans-harvey { margin-bottom: -12px; }
+  .plan-office { column-gap: 22px; }
 }
 
 /* ---------- origem ---------- */
